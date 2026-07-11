@@ -1,10 +1,10 @@
 skill_id,canonical_name,category,aliases
 S001,Python,Programming Languages,python3|py
-S002,Java,Programming Languages,core java|java se|java ee|j2ee|java development|java developer
+S002,Java,Programming Languages,core java|java se|java ee|j2ee|java development|java developer|java
 S003,JavaScript,Programming Languages,js|javascript es6|vanilla js|javascripts
 S004,TypeScript,Programming Languages,ts
 S005,C,Programming Languages,c programming|ansi c
-S006,C++,Programming Languages,cpp|c plus plus
+S006,C++,Programming Languages,cpp|c plus plus|c++
 S007,C#,Programming Languages,c sharp|csharp
 S008,Go,Programming Languages,golang
 S009,Rust,Programming Languages,rust lang
@@ -14,7 +14,7 @@ S012,Swift,Programming Languages,swift lang
 S013,Kotlin,Programming Languages,kotlin lang
 S014,R,Programming Languages,r programming|r language
 S015,Scala,Programming Languages,scala lang
-S016,MATLAB,Programming Languages,matlab programming
+S016,MATLAB,Programming Languages,matlab programming|matlab
 S017,Shell Scripting,Programming Languages,bash|bash scripting|shell script
 S018,Dart,Programming Languages,dart lang
 S019,HTML,Web Frontend,html5|html/css|html css
@@ -51,7 +51,7 @@ S049,Cassandra,Databases,apache cassandra
 S050,DynamoDB,Databases,dynamo db
 S051,Firebase,Databases,firebase realtime db|firestore
 S052,Elasticsearch,Databases,elastic search|elk stack
-S053,SQL,Databases,structured query language|sql queries|sql query
+S053,SQL,Databases,structured query language|sql queries|sql query|sql
 S054,NoSQL,Databases,no sql
 S055,AWS,Cloud & DevOps,amazon web services|aws cloud|amazon aws
 S056,Microsoft Azure,Cloud & DevOps,azure|azure cloud
@@ -68,7 +68,7 @@ S066,GitLab,Tools & Version Control,gitlab ci
 S067,Linux,Operating Systems,linux administration|unix|linux os|ubuntu
 S068,Nginx,Cloud & DevOps,nginx server
 S069,Apache,Cloud & DevOps,apache server|apache tomcat
-S070,Machine Learning,Data Science & ML,ml|machine learning models|ml models
+S070,Machine Learning,Data Science & ML,ml|machine learning models|ml models|machine learning
 S071,Deep Learning,Data Science & ML,dl|neural networks
 S072,TensorFlow,Data Science & ML,tensor flow
 S073,PyTorch,Data Science & ML,py torch
@@ -110,12 +110,12 @@ S108,TestNG,Testing & QA,testng framework
 S109,Postman,Testing & QA,postman api testing
 S110,Cypress,Testing & QA,cypress.io
 S111,Jest,Testing & QA,jest testing
-S112,Cybersecurity,Security,cyber security|information security
+S112,Cybersecurity,Security,cyber security|information security|cryptography & network security
 S113,Network Security,Security,netsec
 S114,Penetration Testing,Security,pentesting|pen testing
 S115,OWASP,Security,owasp top 10
 S116,Ethical Hacking,Security,white hat hacking
-S117,Cryptography,Security,encryption
+S117,Cryptography,Security,encryption|cryptography & network security|cryptography and network security|network security
 S118,JIRA,Tools & Project Management,atlassian jira
 S119,Confluence,Tools & Project Management,atlassian confluence
 S120,VS Code,Tools & Project Management,visual studio code
@@ -127,19 +127,19 @@ S125,UI/UX Design,Design & UI,user experience|user interface design
 S126,Excel,Business & Analytics Tools,ms excel|microsoft excel|advanced excel
 S127,SAP,Business & Analytics Tools,sap erp|sap abap|sap hana|abap|hana
 S128,Salesforce,Business & Analytics Tools,salesforce crm|sales force
-S129,TCP/IP,Networking,tcp-ip
-S130,Networking Fundamentals,Networking,computer networks|networking|network
+S129,Network Protocols,Networking,tcp-ip|tcp/ip|tcp ip|ftp|file transfer protocol|dhcp|arp|ipv4|ipv4 addressing|routing protocols|network protocols
+S130,Networking Fundamentals,Networking,computer networks|computer networking
 S131,DNS,Networking,domain name system
 S132,VPN,Networking,virtual private network
 S133,Blockchain,Emerging Tech,blockchain development|web3
-S134,IoT,Emerging Tech,internet of things
+S134,IoT,Emerging Tech,internet of things|internet-of-things
 S135,AR/VR,Emerging Tech,augmented reality|virtual reality
-S136,Data Structures,Computer Science Fundamentals,dsa|data structures and algorithms|data structure|coding dsa|dsa coding
-S137,Algorithms,Computer Science Fundamentals,algorithm design
-S138,Object Oriented Programming,Computer Science Fundamentals,oop|oops concepts|oops|object oriented|object oriented design|object-oriented design|ood
-S139,Operating Systems,Computer Science Fundamentals,os concepts
-S140,DBMS,Computer Science Fundamentals,database management system|database|databases|database design
-S141,Computer Networks,Computer Science Fundamentals,cn|networking fundamentals
+S136,Data Structures,Computer Science Fundamentals,dsa|data structures and algorithms|data structure|coding dsa|dsa coding|data structure & algorithms|data structures & algorithms|data structure and algorithms
+S137,Algorithms,Computer Science Fundamentals,algorithm design|design and analysis of algorithms|analysis of algorithms|algorithm analysis
+S138,Object Oriented Programming,Computer Science Fundamentals,oop|oops concepts|oops|object oriented|object oriented design|object-oriented design|ood|object oriented programming|object-oriented programming
+S139,Operating Systems,Computer Science Fundamentals,os concepts|operating systems|operating system
+S140,DBMS,Computer Science Fundamentals,database management system|database|databases|database design|database management systems|dbms
+S141,Computer Networks,Computer Science Fundamentals,cn|networking fundamentals|computer networks|computer network
 S142,Software Engineering,Meta / Umbrella,software development lifecycle|sdlc|sdlc life cycle|software development life cycle|software design|application development|web development|software development
 S143,System Design,Computer Science Fundamentals,low level design|high level design|system architecture
 S144,QGIS,GIS & Spatial,quantum gis
@@ -163,7 +163,7 @@ S161,Debugging,Computer Science Fundamentals,debug|debugging skills|code debuggi
 S162,Windows,Operating Systems,windows os|microsoft windows|windows server
 S163,SEO,Web Frontend,search engine optimization|seo marketing
 S164,Business Intelligence,Business & Analytics Tools,bi|business intelligence tools
-S165,Multithreading,Computer Science Fundamentals,multi threading|concurrency|multithreading
+S165,Multithreading,Computer Science Fundamentals,multi threading|concurrency|multithreading|threads|thread|concurrent programming|multithreads|concept of multithreads
 S166,Test Driven Development,Testing & QA,tdd|test driven development|test-driven development
 S167,Computer Science,Computer Science Fundamentals,cs|computer science fundamentals|information technology
 S169,Web Technologies,Web Frontend,web technology|web technologies
@@ -179,7 +179,7 @@ S178,E-commerce,Business & Analytics Tools,ecommerce|e commerce|e-commerce
 S179,Configuration Management,Cloud & DevOps,config management|configuration mgmt
 S180,Monitoring,Cloud & DevOps,application monitoring|system monitoring|observability
 S181,Open Source,Tools & Version Control,opensource|open-source
-S182,Coding,Meta / Umbrella,programming|coding skills|software coding
+S182,Coding,Meta / Umbrella,
 S183,Cloud Computing,Cloud & DevOps,cloud|cloud technologies|cloud computing
 S184,MVC,APIs & Architecture,model view controller|mvc architecture
 S185,ERP,Business & Analytics Tools,enterprise resource planning|erp systems
@@ -208,3 +208,29 @@ S214,Drupal,Web Frontend,drupal cms
 S215,MVVM,APIs & Architecture,model view viewmodel|mvvm architecture
 S216,Visual Studio,Tools & Project Management,microsoft visual studio|vs ide
 S217,Technical Support,Tools & Project Management,tech support|it support
+S218,Discrete Mathematics,Computer Science Fundamentals,discrete math|discrete mathematical structures
+S219,Computer Organization,Computer Science Fundamentals,computer organization and architecture|computer architecture|coa
+S220,Compiler Design,Computer Science Fundamentals,complier design|compilers|compiler construction
+S221,Theory of Computation,Computer Science Fundamentals,formal language & automata|formal languages|automata theory|formal language and automata theory|toc
+S222,Deadlock Management,Computer Science Fundamentals,deadlock|deadlock prevention|deadlock avoidance|bankers algorithm|banker's algorithm|deadlock detection|deadlock recovery|deadlock detection and recovery
+S223,Process Synchronization,Computer Science Fundamentals,process synchronization|semaphores|mutex|critical section
+S224,Memory Management,Computer Science Fundamentals,virtual memory|paging|segmentation|memory management
+S225,File Systems,Computer Science Fundamentals,file system|file systems|disk scheduling
+S226,Relational Algebra,Databases,relational algebra|relational calculus
+S227,Normalization,Databases,database normalization|1nf|2nf|3nf|bcnf
+S228,Transactions,Databases,acid|acid properties|transaction management|concurrency control
+S229,OSI Model,Networking,osi|osi reference model|tcp ip model
+S230,Routing,Networking,routing algorithms|network routing
+S231,Sorting Algorithms,Computer Science Fundamentals,bubble sort|merge sort|heap sort|insertion sort|quick sort|sorting algorithm
+S232,Tree Data Structures,Computer Science Fundamentals,avl tree|binary tree|binary search tree|b-tree|b tree|bst
+S233,Graph Algorithms,Computer Science Fundamentals,minimum spanning tree|shortest path|articulation points|graph algorithm|mst
+S234,IT Workshop,Computer Science Fundamentals,it workshop (sci lab/matlab)|sci lab/matlab|scientific computing lab
+S235,Basic Electrical Engineering,Computer Science Fundamentals,basic electrical|electrical engineering basics
+S236,Engineering Graphics,Design & UI,engineering graphics & design|engineering graphics and design|engineering drawing
+S237,Programming for Problem Solving,Programming Languages,problem solving programming|programming for problem solving
+S238,Workshop Practices,Computer Science Fundamentals,workshop/manufacturing practices|manufacturing practices|workshop practices
+S239,Analog Electronics,Computer Science Fundamentals,analog electronic circuits|analog electronics
+S240,Digital Electronics,Computer Science Fundamentals,digital electronic circuits|digital electronics
+S241,Signals and Systems,Computer Science Fundamentals,signals & systems|signal and systems
+S242,Graph Theory,Computer Science Fundamentals,graph theory fundamentals
+S243,Embedded Systems,Emerging Tech,embedded system|embedded systems design

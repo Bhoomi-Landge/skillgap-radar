@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 node_modules/
 data/naukri_full_dataset.csv
+data/curriculum_unmatched_terms.csv.prev
