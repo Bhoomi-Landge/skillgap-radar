@@ -140,7 +140,7 @@ S138,Object Oriented Programming,Computer Science Fundamentals,oop|oops concepts
 S139,Operating Systems,Computer Science Fundamentals,os concepts
 S140,DBMS,Computer Science Fundamentals,database management system|database|databases|database design
 S141,Computer Networks,Computer Science Fundamentals,cn|networking fundamentals
-S142,Software Engineering,Computer Science Fundamentals,software development lifecycle|sdlc|sdlc life cycle|software development life cycle|software design|application development|web development|software development
+S142,Software Engineering,Meta / Umbrella,software development lifecycle|sdlc|sdlc life cycle|software development life cycle|software design|application development|web development|software development
 S143,System Design,Computer Science Fundamentals,low level design|high level design|system architecture
 S144,QGIS,GIS & Spatial,quantum gis
 S145,PostGIS,GIS & Spatial,postgis extension
@@ -179,7 +179,7 @@ S178,E-commerce,Business & Analytics Tools,ecommerce|e commerce|e-commerce
 S179,Configuration Management,Cloud & DevOps,config management|configuration mgmt
 S180,Monitoring,Cloud & DevOps,application monitoring|system monitoring|observability
 S181,Open Source,Tools & Version Control,opensource|open-source
-S182,Coding,Computer Science Fundamentals,programming|coding skills|software coding
+S182,Coding,Meta / Umbrella,programming|coding skills|software coding
 S183,Cloud Computing,Cloud & DevOps,cloud|cloud technologies|cloud computing
 S184,MVC,APIs & Architecture,model view controller|mvc architecture
 S185,ERP,Business & Analytics Tools,enterprise resource planning|erp systems

@@ -128,13 +128,55 @@ category, not key skills; prefer the HF tech postings above for this project.
 
 ## Data sources
 
-- **Job postings**: ~96K Naukri Software Engineer + Data Scientist
-  postings (Hugging Face `muhammetakkurt/naukri-jobs-dataset`, mirrored
-  from Naukri). The classic PromptCloud Kaggle dump (~22K / paid 480K
-  full) has a different schema — use the rebuild snippet above.
-- **Curriculum**: AICTE Model Curriculum PDFs (aicte-india.org) + your
-  college's actual syllabus for a second, more specific comparison
+### Job postings — what we intended vs what we used
 
+**Originally planned:** the PromptCloud / DataStock Naukri dump on Kaggle
+([`PromptCloudHQ/jobs-on-naukricom`](https://www.kaggle.com/datasets/PromptCloudHQ/jobs-on-naukricom)
+— free ~22K sample; paid full set ~480K rows with structured
+`Job Title` / `Key Skills` / `Location` / `Role Category` columns).
+
+**What Phase 1 actually used:**
+[`muhammetakkurt/naukri-jobs-dataset`](https://huggingface.co/datasets/muhammetakkurt/naukri-jobs-dataset)
+on Hugging Face, because this environment had no Kaggle API credentials
+and could not download the Kaggle file. That is an engineering substitute,
+not the dataset named in the original project brief — documented here so
+reviewers are not left to discover the swap from a buried PR comment.
+
+| Field | Value |
+|-------|-------|
+| Source | Hugging Face `muhammetakkurt/naukri-jobs-dataset` (scraped from Naukri.com) |
+| Files used | `naukri_software_engineer.jsonl` (89,966 rows) + `naukri_data_scientist.jsonl` (13,691 rows) |
+| Rows after dedupe / empty-skills filter | **95,682** postings → `data/naukri_full_dataset.csv` (gitignored) |
+| `createdDate` range in source files | 2015-04-17 → 2024-12-23 (bulk of rows concentrated in late 2024, esp. Nov–Dec) |
+| License | **CC BY-NC 4.0** (non-commercial; fine for a portfolio / research write-up, not for a commercial product) |
+| Skill field | `tagsAndSkills` (comma-separated), mapped to our `Key Skills` column |
+
+**Why not the PromptCloud Kaggle sample as a fallback?** Its public
+`skills` column is a *role/functional-area* label (e.g. "IT Software -
+Application Programming"), not a key-skills list — the real skills sit
+inside free-text `jobdescription`. The HF tech postings already expose
+structured skill tags, so they were the better substitute for demand
+ranking. If Kaggle credentials become available later, swapping
+`--input` to the PromptCloud full dump (and adjusting `COLUMN_MAP` if
+needed) is still the path to a broader, less role-filtered corpus.
+
+### Curriculum
+
+AICTE Model Curriculum PDFs (aicte-india.org) + your college's actual
+syllabus for a second, more specific comparison.
+
+### Methodology note — umbrella / meta skills
+
+`Software Engineering` (S142) and `Coding` (S182) are tagged
+`Meta / Umbrella` in `data/skill_taxonomy.csv`. They are near-universal
+tags in both job postings and curricula, so they carry little
+skill-specific signal. `clean_job_postings.py` still counts them (with
+`is_umbrella=True` in `job_skill_demand.csv`) for transparency, but
+**Phase 3 gap scores should exclude `is_umbrella` rows from the core
+ranked gap list** and report them separately if at all — otherwise
+`gap = demand − coverage` will look artificially small for terms every
+syllabus "covers" in vague language. More umbrella terms can be moved
+into this category the same way as the taxonomy grows.
 ## Notes for working in Cursor
 
 - `backend/matching/skill_matcher.py` is the shared foundation — both the
@@ -146,4 +188,5 @@ category, not key skills; prefer the HF tech postings above for this project.
 - Keep `data/job_skill_demand.csv` and the future curriculum output in the
   same shape (skill_id, canonical_name, category, + a count/coverage
   column) so they can be joined with a single `pd.merge()` in the gap-score
-  step.
+  step. Filter `is_umbrella == False` (or `category != "Meta / Umbrella"`)
+  before ranking gap scores — see the methodology note under Data sources.

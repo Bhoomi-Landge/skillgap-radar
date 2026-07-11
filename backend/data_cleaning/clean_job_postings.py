@@ -109,8 +109,18 @@ def clean_postings(input_path: str) -> pd.DataFrame:
     return exploded_df
 
 
+UMBRELLA_CATEGORY = "Meta / Umbrella"
+
+
 def compute_demand(exploded_df: pd.DataFrame) -> pd.DataFrame:
-    """Aggregate into overall skill demand frequency, sorted descending."""
+    """Aggregate into overall skill demand frequency, sorted descending.
+
+    Rows in the Meta / Umbrella category (e.g. "Software Engineering",
+    "Coding") are kept in the output with is_umbrella=True so they can be
+    reported separately, but Phase 3 gap scores should filter them out of
+    the core ranked list — they are near-universal tags with little
+    specific signal and would otherwise show artificially low gaps.
+    """
     total_postings = exploded_df.attrs.get("total_postings")
     if not total_postings:
         total_postings = (
@@ -124,6 +134,7 @@ def compute_demand(exploded_df: pd.DataFrame) -> pd.DataFrame:
         .reset_index(name="posting_count")
     )
     demand["demand_pct"] = (demand["posting_count"] / total_postings * 100).round(1)
+    demand["is_umbrella"] = demand["category"] == UMBRELLA_CATEGORY
     return demand.sort_values("posting_count", ascending=False)
 
 
@@ -137,9 +148,17 @@ def main():
     demand_df = compute_demand(exploded_df)
 
     demand_df.to_csv(args.output, index=False)
-    print(f"\nWrote {len(demand_df)} ranked skills to {args.output}")
-    print("\nTop skills by demand:")
-    print(demand_df.head(10).to_string(index=False))
+    core = demand_df[~demand_df["is_umbrella"]]
+    umbrella = demand_df[demand_df["is_umbrella"]]
+
+    print(f"\nWrote {len(demand_df)} ranked skills to {args.output}"
+          f" ({len(core)} core, {len(umbrella)} umbrella/meta)")
+    if len(umbrella):
+        print("\nUmbrella/meta terms (excluded from core ranking — see README):")
+        print(umbrella[["skill_id", "canonical_name", "posting_count", "demand_pct"]]
+              .to_string(index=False))
+    print("\nTop skills by demand (core only):")
+    print(core.head(10).to_string(index=False))
 
 
 if __name__ == "__main__":
