@@ -1,0 +1,42 @@
+skill_id,canonical_name,category,posting_count,demand_pct
+S001,Python,Programming Languages,4,33.3
+S058,Docker,Cloud & DevOps,3,25.0
+S098,REST API,APIs & Architecture,3,25.0
+S053,SQL,Databases,3,25.0
+S003,JavaScript,Programming Languages,2,16.7
+S055,AWS,Cloud & DevOps,2,16.7
+S021,React,Web Frontend,2,16.7
+S031,Node.js,Backend & Frameworks,2,16.7
+S064,Git,Tools & Version Control,2,16.7
+S070,Machine Learning,Data Science & ML,2,16.7
+S126,Excel,Business & Analytics Tools,2,16.7
+S080,Power BI,Data Science & ML,2,16.7
+S044,MongoDB,Databases,2,16.7
+S078,Data Analysis,Data Science & ML,2,16.7
+S067,Linux,Operating Systems,2,16.7
+S059,Kubernetes,Cloud & DevOps,2,16.7
+S032,Express.js,Backend & Frameworks,2,16.7
+S028,Redux,Web Frontend,1,8.3
+S020,CSS,Web Frontend,1,8.3
+S013,Kotlin,Programming Languages,1,8.3
+S019,HTML,Web Frontend,1,8.3
+S002,Java,Programming Languages,1,8.3
+S051,Firebase,Databases,1,8.3
+S033,Django,Backend & Frameworks,1,8.3
+S043,PostgreSQL,Databases,1,8.3
+S062,Terraform,Cloud & DevOps,1,8.3
+S061,CI/CD,Cloud & DevOps,1,8.3
+S060,Jenkins,Cloud & DevOps,1,8.3
+S056,Microsoft Azure,Cloud & DevOps,1,8.3
+S076,Pandas,Data Science & ML,1,8.3
+S073,PyTorch,Data Science & ML,1,8.3
+S071,Deep Learning,Data Science & ML,1,8.3
+S072,TensorFlow,Data Science & ML,1,8.3
+S084,Statistics,Data Science & ML,1,8.3
+S077,NumPy,Data Science & ML,1,8.3
+S104,Manual Testing,Testing & QA,1,8.3
+S093,Android Development,Mobile Development,1,8.3
+S105,Automation Testing,Testing & QA,1,8.3
+S106,Selenium,Testing & QA,1,8.3
+S118,JIRA,Tools & Project Management,1,8.3
+S121,Agile,Tools & Project Management,1,8.3

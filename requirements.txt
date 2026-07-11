@@ -1,0 +1,20 @@
+# Core data handling
+pandas
+numpy
+
+# Skill matching (working now)
+rapidfuzz
+
+# Curriculum PDF extraction (next to build)
+pdfplumber
+keybert
+sentence-transformers
+
+# Backend API
+flask
+flask-cors
+pymongo
+python-dotenv
+
+# Optional: resume parsing for the personal readiness feature
+pdfplumber  # already listed above, reused for resume PDFs too

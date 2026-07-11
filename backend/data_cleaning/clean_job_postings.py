@@ -1,0 +1,126 @@
+"""
+clean_job_postings.py
+
+Loads a job-postings CSV (the Naukri Kaggle dataset, or the small
+sample_job_postings.csv for testing), extracts skills from the "Key Skills"
+column, matches each raw skill against the canonical taxonomy, and outputs
+a demand-side frequency table: how often each canonical skill appears,
+overall and broken down by location / role category.
+
+Usage:
+    python backend/data_cleaning/clean_job_postings.py \
+        --input data/sample_job_postings.csv \
+        --output data/job_skill_demand.csv
+
+Once you download the full Naukri dataset from Kaggle, point --input at
+that file instead — the column names should already line up. If the real
+dataset uses slightly different column names, adjust COLUMN_MAP below
+rather than renaming the raw file.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo root
+from backend.matching.skill_matcher import load_taxonomy, build_lookup, match_skill
+
+# If your downloaded dataset uses different column names, edit these.
+COLUMN_MAP = {
+    "skills_column": "Key Skills",
+    "title_column": "Job Title",
+    "location_column": "Location",
+    "role_column": "Role Category",
+}
+
+
+def parse_skills_field(raw_value: str) -> list[str]:
+    """Split a 'Key Skills' cell like 'Python, Django, SQL' into a list."""
+    if not isinstance(raw_value, str) or not raw_value.strip():
+        return []
+    # Naukri-style data sometimes uses commas or pipes as separators
+    separators = ["|", ","]
+    parts = [raw_value]
+    for sep in separators:
+        parts = [p for chunk in parts for p in chunk.split(sep)]
+    return [p.strip() for p in parts if p.strip()]
+
+
+def clean_postings(input_path: str) -> pd.DataFrame:
+    df = pd.read_csv(input_path)
+
+    skills_col = COLUMN_MAP["skills_column"]
+    if skills_col not in df.columns:
+        raise ValueError(
+            f"Expected a '{skills_col}' column. Found: {list(df.columns)}. "
+            f"Update COLUMN_MAP in this script to match your dataset."
+        )
+
+    taxonomy = load_taxonomy()
+    lookup = build_lookup(taxonomy)
+    taxonomy_by_id = taxonomy.set_index("skill_id")
+
+    exploded_rows = []
+    unmatched_terms = set()
+
+    for _, row in df.iterrows():
+        raw_skills = parse_skills_field(row[skills_col])
+        for raw_skill in raw_skills:
+            skill_id = match_skill(raw_skill, lookup, taxonomy)
+            if skill_id:
+                exploded_rows.append({
+                    "job_title": row.get(COLUMN_MAP["title_column"]),
+                    "location": row.get(COLUMN_MAP["location_column"]),
+                    "role_category": row.get(COLUMN_MAP["role_column"]),
+                    "raw_skill": raw_skill,
+                    "skill_id": skill_id,
+                    "canonical_name": taxonomy_by_id.loc[skill_id, "canonical_name"],
+                    "category": taxonomy_by_id.loc[skill_id, "category"],
+                })
+            else:
+                unmatched_terms.add(raw_skill)
+
+    exploded_df = pd.DataFrame(exploded_rows)
+
+    if unmatched_terms:
+        print(f"\n{len(unmatched_terms)} unmatched skill terms — consider adding "
+              f"these to data/skill_taxonomy.csv if they're real skills:")
+        for term in sorted(unmatched_terms)[:30]:
+            print(f"  - {term}")
+        if len(unmatched_terms) > 30:
+            print(f"  ...and {len(unmatched_terms) - 30} more")
+
+    return exploded_df
+
+
+def compute_demand(exploded_df: pd.DataFrame) -> pd.DataFrame:
+    """Aggregate into overall skill demand frequency, sorted descending."""
+    total_postings = exploded_df["job_title"].nunique() if len(exploded_df) else 1
+    demand = (
+        exploded_df.groupby(["skill_id", "canonical_name", "category"])
+        .size()
+        .reset_index(name="posting_count")
+    )
+    demand["demand_pct"] = (demand["posting_count"] / total_postings * 100).round(1)
+    return demand.sort_values("posting_count", ascending=False)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", default="data/sample_job_postings.csv")
+    parser.add_argument("--output", default="data/job_skill_demand.csv")
+    args = parser.parse_args()
+
+    exploded_df = clean_postings(args.input)
+    demand_df = compute_demand(exploded_df)
+
+    demand_df.to_csv(args.output, index=False)
+    print(f"\nWrote {len(demand_df)} ranked skills to {args.output}")
+    print("\nTop skills by demand:")
+    print(demand_df.head(10).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

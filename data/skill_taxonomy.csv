@@ -1,0 +1,151 @@
+skill_id,canonical_name,category,aliases
+S001,Python,Programming Languages,python3|py
+S002,Java,Programming Languages,core java|java se|java ee
+S003,JavaScript,Programming Languages,js|javascript es6|vanilla js
+S004,TypeScript,Programming Languages,ts
+S005,C,Programming Languages,c programming|ansi c
+S006,C++,Programming Languages,cpp|c plus plus
+S007,C#,Programming Languages,c sharp|csharp
+S008,Go,Programming Languages,golang
+S009,Rust,Programming Languages,rust lang
+S010,Ruby,Programming Languages,ruby lang
+S011,PHP,Programming Languages,php7|php8
+S012,Swift,Programming Languages,swift lang
+S013,Kotlin,Programming Languages,kotlin lang
+S014,R,Programming Languages,r programming|r language
+S015,Scala,Programming Languages,scala lang
+S016,MATLAB,Programming Languages,matlab programming
+S017,Shell Scripting,Programming Languages,bash|bash scripting|shell script
+S018,Dart,Programming Languages,dart lang
+S019,HTML,Web Frontend,html5
+S020,CSS,Web Frontend,css3
+S021,React,Web Frontend,reactjs|react.js
+S022,Angular,Web Frontend,angularjs|angular.js
+S023,Vue.js,Web Frontend,vuejs|vue
+S024,jQuery,Web Frontend,jquery.js
+S025,Bootstrap,Web Frontend,bootstrap css|bootstrap5
+S026,Tailwind CSS,Web Frontend,tailwind|tailwindcss
+S027,Next.js,Web Frontend,nextjs
+S028,Redux,Web Frontend,redux.js|redux toolkit
+S029,Webpack,Web Frontend,webpack bundler
+S030,SASS/LESS,Web Frontend,sass|scss|less css
+S031,Node.js,Backend & Frameworks,nodejs|node
+S032,Express.js,Backend & Frameworks,expressjs|express
+S033,Django,Backend & Frameworks,django rest framework|drf
+S034,Flask,Backend & Frameworks,flask python
+S035,FastAPI,Backend & Frameworks,fast api
+S036,Spring Boot,Backend & Frameworks,springboot
+S037,Spring Framework,Backend & Frameworks,spring mvc
+S038,ASP.NET,Backend & Frameworks,asp.net core|dotnet
+S039,Laravel,Backend & Frameworks,laravel php
+S040,Ruby on Rails,Backend & Frameworks,rails|ror
+S041,.NET Core,Backend & Frameworks,dotnet core|.net
+S042,MySQL,Databases,my sql
+S043,PostgreSQL,Databases,postgres|postgre sql
+S044,MongoDB,Databases,mongo db|mongo
+S045,SQLite,Databases,sqlite3
+S046,Oracle Database,Databases,oracle db|pl/sql
+S047,MS SQL Server,Databases,sql server|mssql|t-sql
+S048,Redis,Databases,redis cache
+S049,Cassandra,Databases,apache cassandra
+S050,DynamoDB,Databases,dynamo db
+S051,Firebase,Databases,firebase realtime db|firestore
+S052,Elasticsearch,Databases,elastic search|elk stack
+S053,SQL,Databases,structured query language
+S054,NoSQL,Databases,no sql
+S055,AWS,Cloud & DevOps,amazon web services|aws cloud
+S056,Microsoft Azure,Cloud & DevOps,azure|azure cloud
+S057,Google Cloud Platform,Cloud & DevOps,gcp|google cloud
+S058,Docker,Cloud & DevOps,docker containers|containerization
+S059,Kubernetes,Cloud & DevOps,k8s
+S060,Jenkins,Cloud & DevOps,jenkins ci
+S061,CI/CD,Cloud & DevOps,continuous integration|continuous deployment
+S062,Terraform,Cloud & DevOps,terraform iac|infrastructure as code
+S063,Ansible,Cloud & DevOps,ansible automation
+S064,Git,Tools & Version Control,git version control
+S065,GitHub,Tools & Version Control,github actions
+S066,GitLab,Tools & Version Control,gitlab ci
+S067,Linux,Operating Systems,linux administration|unix|linux os
+S068,Nginx,Cloud & DevOps,nginx server
+S069,Apache,Cloud & DevOps,apache server|apache tomcat
+S070,Machine Learning,Data Science & ML,ml|machine learning models|ml models
+S071,Deep Learning,Data Science & ML,dl|neural networks
+S072,TensorFlow,Data Science & ML,tensor flow
+S073,PyTorch,Data Science & ML,py torch
+S074,Keras,Data Science & ML,keras api
+S075,scikit-learn,Data Science & ML,sklearn|scikit learn
+S076,Pandas,Data Science & ML,pandas library
+S077,NumPy,Data Science & ML,numpy library
+S078,Data Analysis,Data Science & ML,data analytics
+S079,Data Visualization,Data Science & ML,dataviz
+S080,Power BI,Data Science & ML,powerbi|power-bi
+S081,Tableau,Data Science & ML,tableau desktop
+S082,NLP,Data Science & ML,natural language processing
+S083,Computer Vision,Data Science & ML,cv|opencv
+S084,Statistics,Data Science & ML,statistical analysis
+S085,Big Data,Data Science & ML,bigdata
+S086,Hadoop,Data Science & ML,apache hadoop
+S087,Apache Spark,Data Science & ML,spark|pyspark
+S088,Data Engineering,Data Science & ML,etl pipelines
+S089,ETL,Data Science & ML,extract transform load
+S090,Generative AI,Data Science & ML,genai|gen ai
+S091,LLM,Data Science & ML,large language models
+S092,Prompt Engineering,Data Science & ML,prompt design
+S093,Android Development,Mobile Development,android app dev|android studio
+S094,iOS Development,Mobile Development,ios app dev|xcode
+S095,React Native,Mobile Development,react-native
+S096,Flutter,Mobile Development,flutter dart
+S097,Xamarin,Mobile Development,xamarin forms
+S098,REST API,APIs & Architecture,restful api|rest apis
+S099,GraphQL,APIs & Architecture,graph ql
+S100,Microservices,APIs & Architecture,microservice architecture
+S101,SOAP,APIs & Architecture,soap api
+S102,gRPC,APIs & Architecture,grpc api
+S103,API Design,APIs & Architecture,api development
+S104,Manual Testing,Testing & QA,manual qa
+S105,Automation Testing,Testing & QA,test automation
+S106,Selenium,Testing & QA,selenium webdriver
+S107,JUnit,Testing & QA,junit testing
+S108,TestNG,Testing & QA,testng framework
+S109,Postman,Testing & QA,postman api testing
+S110,Cypress,Testing & QA,cypress.io
+S111,Jest,Testing & QA,jest testing
+S112,Cybersecurity,Security,cyber security|information security
+S113,Network Security,Security,netsec
+S114,Penetration Testing,Security,pentesting|pen testing
+S115,OWASP,Security,owasp top 10
+S116,Ethical Hacking,Security,white hat hacking
+S117,Cryptography,Security,encryption
+S118,JIRA,Tools & Project Management,atlassian jira
+S119,Confluence,Tools & Project Management,atlassian confluence
+S120,VS Code,Tools & Project Management,visual studio code
+S121,Agile,Tools & Project Management,agile methodology
+S122,Scrum,Tools & Project Management,scrum master|scrum framework
+S123,Figma,Design & UI,figma design
+S124,Canva,Design & UI,canva design
+S125,UI/UX Design,Design & UI,user experience|user interface design
+S126,Excel,Business & Analytics Tools,ms excel|microsoft excel|advanced excel
+S127,SAP,Business & Analytics Tools,sap erp
+S128,Salesforce,Business & Analytics Tools,salesforce crm
+S129,TCP/IP,Networking,tcp-ip
+S130,Networking Fundamentals,Networking,computer networks
+S131,DNS,Networking,domain name system
+S132,VPN,Networking,virtual private network
+S133,Blockchain,Emerging Tech,blockchain development|web3
+S134,IoT,Emerging Tech,internet of things
+S135,AR/VR,Emerging Tech,augmented reality|virtual reality
+S136,Data Structures,Computer Science Fundamentals,dsa|data structures and algorithms
+S137,Algorithms,Computer Science Fundamentals,algorithm design
+S138,Object Oriented Programming,Computer Science Fundamentals,oop|oops concepts
+S139,Operating Systems,Computer Science Fundamentals,os concepts
+S140,DBMS,Computer Science Fundamentals,database management system
+S141,Computer Networks,Computer Science Fundamentals,cn
+S142,Software Engineering,Computer Science Fundamentals,software development lifecycle|sdlc
+S143,System Design,Computer Science Fundamentals,low level design|high level design
+S144,QGIS,GIS & Spatial,quantum gis
+S145,PostGIS,GIS & Spatial,postgis extension
+S146,ArcGIS,GIS & Spatial,arc gis
+S147,Socket.IO,Real-time & Messaging,socketio|websockets
+S148,WebSockets,Real-time & Messaging,web sockets
+S149,JWT,Security,json web token
+S150,SMTP,Real-time & Messaging,email delivery protocol
