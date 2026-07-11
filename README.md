@@ -23,7 +23,8 @@ directly compared, then computes a demand-vs-coverage gap score per skill.
 - [x] Real demand table (`data/job_skill_demand.csv`) — ranked skills from
       thousands of Software Engineering + Data Science postings (Phase 1)
 - [x] Curriculum PDF extraction (`backend/curriculum_extraction/`) — AICTE
-      UG CSE model curriculum → `data/curriculum_skill_coverage.csv` (Phase 2)
+      UG CSE model curriculum → `data/curriculum_skill_coverage.csv`
+      (10 detailed_module + 16 title_only courses; Phase 2)
 - [ ] Gap-score computation (join demand + coverage tables)
 - [ ] Evaluation: manual labeling + precision/recall check
 - [ ] Personal resume-readiness feature
@@ -199,6 +200,29 @@ ranked gap list** and report them separately if at all — otherwise
 `gap = demand − coverage` will look artificially small for terms every
 syllabus "covers" in vague language. More umbrella terms can be moved
 into this category the same way as the taxonomy grows.
+
+## Limitations
+
+### Curriculum coverage types (`detailed_module` vs `title_only`)
+
+`data/curriculum_skill_coverage.csv` includes a `coverage_type` column:
+
+| Type | Meaning |
+|------|---------|
+| `detailed_module` | Course has extractable `Module N:` / topic-list syllabus text in this PDF; skills come from course name + KeyBERT + topic fragments + lexicon hits. |
+| `title_only` | Course appears only in credit / elective **tables** in this 33-page file (no module body). We match the **course title** against the taxonomy and do **not** fabricate module content. |
+
+Phase 3 gap analysis should prefer `detailed_module` rows for topic-level claims, and treat `title_only` as weaker evidence (the curriculum *lists* the course, but this PDF does not spell out its units).
+
+### Scope of this AICTE PDF: core PCC-CS + listed electives, no Volume II
+
+This extract covers:
+
+- Professional-core **PCC-CS** courses with full module detail in `aicte_cse.pdf`
+- Table-listed **ESC** / **PEC** titles present in the same file (title_only)
+
+It does **not** pull detailed syllabi from AICTE **Volume II** (common BSC / HSMC / shared ESC write-ups). Those live in other PDFs; adding them would need a separate ingest pass. Until then, coverage for Physics, Chemistry, Humanities, etc. is intentionally out of scope.
+
 ## Notes for working in Cursor
 
 - `backend/matching/skill_matcher.py` is the shared foundation — both the

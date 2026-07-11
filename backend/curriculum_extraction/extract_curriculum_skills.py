@@ -22,6 +22,13 @@ also accept Unit headers if a future syllabus uses them). Courses without
 module breaks (e.g. Object Oriented Programming) are kept as a single
 unit_number=0 chunk of their detailed-contents section.
 
+Coverage types:
+  - detailed_module — course has extractable Module/Unit syllabus text
+  - title_only — course appears only in credit/elective tables in this PDF
+    (no module body); we match the course title against the taxonomy and
+    do not fabricate module content. Scoped to core PCC-CS + listed ESC/PEC
+    titles in this file — Volume II common-course detail is out of scope.
+
 Usage:
     python backend/curriculum_extraction/extract_curriculum_skills.py \
         --input data/curriculum/aicte_cse.pdf \
@@ -68,6 +75,35 @@ PAGE_NOISE_RE = re.compile(
     r"\d+\s*\|\s*P\s*a\s*ge.*)$"
 )
 
+# Filler prefixes stripped before match_skill() so
+# "Basic concepts of Cryptography" → "Cryptography".
+FILLER_PREFIX_RE = re.compile(
+    r"^(?:basic\s+concepts?\s+of|introduction\s+to|basics?\s+of|"
+    r"overview\s+of|fundamentals?\s+of)\s+",
+    re.IGNORECASE,
+)
+
+# Courses that appear in this PDF's credit / elective tables but have no
+# extractable Module body here. Matched title-only (coverage_type=title_only).
+TITLE_ONLY_COURSES: list[dict] = [
+    {"course_code": "PCC-CS302", "course_name": "IT Workshop (Sci Lab/MATLAB)"},
+    {"course_code": "ESC101", "course_name": "Basic Electrical Engineering"},
+    {"course_code": "ESC102", "course_name": "Engineering Graphics & Design"},
+    {"course_code": "ESC201", "course_name": "Programming for Problem Solving"},
+    {"course_code": "ESC202", "course_name": "Workshop/Manufacturing Practices"},
+    {"course_code": "ESC301", "course_name": "Analog Electronic Circuits"},
+    {"course_code": "ESC302", "course_name": "Digital Electronics"},
+    {"course_code": "ESC501", "course_name": "Signals and Systems"},
+    {"course_code": "PEC-CS-GT", "course_name": "Graph Theory"},
+    {"course_code": "PEC-CS-SE", "course_name": "Software Engineering"},
+    {"course_code": "PEC-CS-ES", "course_name": "Embedded Systems"},
+    {"course_code": "PEC-CS-AI", "course_name": "Artificial Intelligence"},
+    {"course_code": "PEC-CS-CNS", "course_name": "Cryptography & Network Security"},
+    {"course_code": "PEC-CS-IOT", "course_name": "Internet-of-Things"},
+    {"course_code": "PEC-CS-DA", "course_name": "Data Analytics"},
+    {"course_code": "PEC-CS-ML", "course_name": "Machine Learning"},
+]
+
 
 def extract_text_from_pdf(pdf_path: str) -> str:
     """Extract full text from a curriculum PDF with pdfplumber, page by page."""
@@ -89,6 +125,13 @@ def _clean_course_title(title: str) -> str:
     title = re.sub(r"\s+", " ", title).strip(" -–")
     # Titles sometimes wrap mid-phrase onto the credit line; keep readable form.
     return title
+
+
+def clean_phrase_for_matching(phrase: str) -> str:
+    """Strip common syllabus filler prefixes before taxonomy matching."""
+    cleaned = re.sub(r"\s+", " ", phrase).strip(" .:-")
+    cleaned = FILLER_PREFIX_RE.sub("", cleaned).strip(" .:-")
+    return cleaned
 
 
 def _module_number(raw: str) -> int:
@@ -245,28 +288,106 @@ def lexicon_hits(unit_text: str, lookup: dict, taxonomy_by_id) -> list[str]:
     return hits
 
 
+def match_title_only_courses(taxonomy: pd.DataFrame, lookup: dict) -> list[dict]:
+    """
+    Match TITLE_ONLY_COURSES by course title alone (no fabricated modules).
+
+    unit_number is empty for these rows; coverage_type=title_only.
+    Meta/Umbrella matches are kept here — e.g. a course literally named
+    "Software Engineering" should still appear as title_only coverage.
+    """
+    taxonomy_by_id = taxonomy.set_index("skill_id")
+    rows: list[dict] = []
+    for course in TITLE_ONLY_COURSES:
+        phrase = clean_phrase_for_matching(course["course_name"])
+        # Strip parenthetical lab notes: "IT Workshop (Sci Lab/MATLAB)" → try both
+        bare = re.sub(r"\s*\([^)]*\)\s*", " ", phrase).strip()
+        skill_id = match_skill(phrase, lookup, taxonomy)
+        if not skill_id and bare != phrase:
+            skill_id = match_skill(bare, lookup, taxonomy)
+        if not skill_id:
+            alt = phrase.replace("&", "and").replace("-", " ")
+            skill_id = match_skill(alt, lookup, taxonomy)
+        if not skill_id:
+            print(f"  title_only unmatched: {course['course_code']} "
+                  f"{course['course_name']}")
+            continue
+        rows.append({
+            "course_code": course["course_code"],
+            "course_name": course["course_name"],
+            "unit_number": "",
+            "raw_phrase": course["course_name"],
+            "skill_id": skill_id,
+            "canonical_name": taxonomy_by_id.loc[skill_id, "canonical_name"],
+            "category": taxonomy_by_id.loc[skill_id, "category"],
+            "coverage_type": "title_only",
+        })
+    return rows
+
+
+def rematch_unmatched_csv(
+    unmatched_csv: str,
+    taxonomy: pd.DataFrame,
+    lookup: dict,
+) -> dict:
+    """
+    Re-score a previous unmatched-terms CSV after phrase cleaning (+ current
+    taxonomy). Returns counts for the validation report.
+    """
+    path = Path(unmatched_csv)
+    if not path.exists():
+        return {"previous_total": 0, "now_matched": 0, "examples": []}
+
+    prev = pd.read_csv(path)
+    previous_total = len(prev)
+    now_matched = 0
+    examples: list[tuple[str, str, str]] = []
+    taxonomy_by_id = taxonomy.set_index("skill_id")
+
+    for phrase in prev["raw_phrase"].astype(str):
+        cleaned = clean_phrase_for_matching(phrase)
+        skill_id = match_skill(cleaned, lookup, taxonomy)
+        if skill_id and taxonomy_by_id.loc[skill_id, "category"] != "Meta / Umbrella":
+            now_matched += 1
+            if len(examples) < 15:
+                examples.append((
+                    phrase,
+                    cleaned,
+                    taxonomy_by_id.loc[skill_id, "canonical_name"],
+                ))
+
+    return {
+        "previous_total": previous_total,
+        "now_matched": now_matched,
+        "examples": examples,
+    }
+
+
 def build_curriculum_skill_table(
     pdf_path: str,
     top_n: int = 5,
     unmatched_path: str | None = "data/curriculum_unmatched_terms.csv",
+    rematch_from: str | None = None,
 ) -> pd.DataFrame:
     """
-    Full pipeline: PDF → units → candidate phrases → taxonomy matches.
+    Full pipeline: PDF → units → candidate phrases → taxonomy matches,
+    plus title-only rows for table-listed courses without module bodies.
 
-    Candidates per unit:
-      1. course name (courses map cleanly onto taxonomy fundamentals)
+    Candidates per detailed unit:
+      1. course name
       2. KeyBERT top_n keyphrases
-      3. comma/semicolon topic-list fragments from the syllabus text
+      3. comma/semicolon topic-list fragments
       4. direct lexicon hits of taxonomy variants inside the unit text
 
-    Every candidate that fails match_skill() (threshold 90) is counted and,
-    when unmatched_path is set, written to a CSV for review:
-        raw_phrase, occurrence_count, example_course, example_unit,
-        example_source
+    Every candidate is passed through clean_phrase_for_matching() before
+    match_skill(). Failures are written to unmatched_path when set.
 
-    Output columns (row-level matches, ready to aggregate later):
+    If rematch_from points at a previous unmatched CSV, print how many of
+    those phrases now match after cleaning + current taxonomy.
+
+    Output columns:
         course_code, course_name, unit_number, raw_phrase,
-        skill_id, canonical_name, category
+        skill_id, canonical_name, category, coverage_type
     """
     text = extract_text_from_pdf(pdf_path)
     units = split_into_units(text)
@@ -280,10 +401,22 @@ def build_curriculum_skill_table(
     lookup = build_lookup(taxonomy)
     taxonomy_by_id = taxonomy.set_index("skill_id")
 
+    rematch_stats = {"previous_total": 0, "now_matched": 0, "examples": []}
+    if rematch_from:
+        rematch_stats = rematch_unmatched_csv(rematch_from, taxonomy, lookup)
+        if rematch_stats["previous_total"]:
+            print(
+                f"\nPhrase-cleaning rematch on previous unmatched CSV "
+                f"({rematch_from}): "
+                f"{rematch_stats['now_matched']}/{rematch_stats['previous_total']} "
+                f"now match"
+            )
+            for raw, cleaned, name in rematch_stats["examples"]:
+                print(f"  ✓ {raw!r} → {cleaned!r} → {name}")
+
     rows: list[dict] = []
-    # phrase -> {count, example_course, example_unit, example_source}
     unmatched: dict[str, dict] = {}
-    # Deduplicate by (course, unit, skill_id) — keep first raw_phrase that matched.
+    # Deduplicate by (course, unit, skill_id, coverage_type).
     seen_skill_keys: set[tuple] = set()
 
     for unit in units:
@@ -311,7 +444,10 @@ def build_curriculum_skill_table(
                 unique_candidates.append((phrase.strip(), source))
 
         for phrase, source in unique_candidates:
-            skill_id = match_skill(phrase, lookup, taxonomy)
+            cleaned = clean_phrase_for_matching(phrase)
+            if not cleaned:
+                continue
+            skill_id = match_skill(cleaned, lookup, taxonomy)
             if not skill_id:
                 entry = unmatched.get(phrase)
                 if entry is None:
@@ -320,16 +456,18 @@ def build_curriculum_skill_table(
                         "example_course": unit["course_name"],
                         "example_unit": unit["unit_number"],
                         "example_source": source,
+                        "cleaned_phrase": cleaned,
                     }
                 else:
                     entry["occurrence_count"] += 1
                 continue
 
-            # Umbrella tags add little coverage signal for gap analysis.
             if taxonomy_by_id.loc[skill_id, "category"] == "Meta / Umbrella":
                 continue
 
-            skill_key = (unit["course_code"], unit["unit_number"], skill_id)
+            skill_key = (
+                unit["course_code"], unit["unit_number"], skill_id, "detailed_module"
+            )
             if skill_key in seen_skill_keys:
                 continue
             seen_skill_keys.add(skill_key)
@@ -342,11 +480,18 @@ def build_curriculum_skill_table(
                 "skill_id": skill_id,
                 "canonical_name": taxonomy_by_id.loc[skill_id, "canonical_name"],
                 "category": taxonomy_by_id.loc[skill_id, "category"],
+                "coverage_type": "detailed_module",
             })
+
+    print(f"\nTitle-only courses ({len(TITLE_ONLY_COURSES)} candidates):")
+    title_rows = match_title_only_courses(taxonomy, lookup)
+    rows.extend(title_rows)
+    print(f"  matched {len(title_rows)} / {len(TITLE_ONLY_COURSES)} title-only courses")
 
     unmatched_df = pd.DataFrame([
         {
             "raw_phrase": phrase,
+            "cleaned_phrase": meta.get("cleaned_phrase", phrase),
             "occurrence_count": meta["occurrence_count"],
             "example_course": meta["example_course"],
             "example_unit": meta["example_unit"],
@@ -376,9 +521,14 @@ def build_curriculum_skill_table(
             )
 
     df = pd.DataFrame(rows)
-    print(f"\nParsed {len(units)} course/module units from {pdf_path}")
-    print(f"Matched {len(df)} skill rows across "
-          f"{df['course_name'].nunique() if len(df) else 0} courses")
+    n_courses = df["course_name"].nunique() if len(df) else 0
+    print(f"\nParsed {len(units)} detailed course/module units from {pdf_path}")
+    print(f"Matched {len(df)} skill rows across {n_courses} courses")
+    if len(df):
+        print("Rows by coverage_type:")
+        print(df["coverage_type"].value_counts().to_string())
+
+    df.attrs["rematch_stats"] = rematch_stats
     return df
 
 
@@ -409,10 +559,17 @@ def main():
     )
     args = parser.parse_args()
 
+    unmatched_path = Path(args.unmatched_output)
+    rematch_from = None
+    if unmatched_path.exists():
+        rematch_from = str(unmatched_path.with_suffix(".csv.prev"))
+        Path(rematch_from).write_bytes(unmatched_path.read_bytes())
+
     df = build_curriculum_skill_table(
         args.input,
         top_n=args.top_n,
         unmatched_path=args.unmatched_output,
+        rematch_from=rematch_from,
     )
     if df.empty:
         raise SystemExit("No skills matched — check PDF structure / taxonomy.")
@@ -420,19 +577,36 @@ def main():
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.output, index=False)
     print(f"\nWrote {len(df)} rows to {args.output}")
-    print("\nSample matched skills:")
+    print(f"Distinct courses: {df['course_name'].nunique()}")
+    print("\nRows by coverage_type:")
+    print(df["coverage_type"].value_counts().to_string())
+    print("\nCourses by coverage_type:")
     print(
-        df[["course_name", "unit_number", "raw_phrase", "canonical_name", "category"]]
-        .head(20)
-        .to_string(index=False)
-    )
-    print("\nSkills per course:")
-    print(
-        df.groupby("course_name")["skill_id"]
+        df.groupby("coverage_type")["course_name"]
         .nunique()
-        .sort_values(ascending=False)
         .to_string()
     )
+    rematch = df.attrs.get("rematch_stats", {})
+    if rematch.get("previous_total"):
+        print(
+            f"\nPreviously-unmatched terms now matching: "
+            f"{rematch['now_matched']} / {rematch['previous_total']}"
+        )
+    print("\nSample matched skills:")
+    cols = [
+        "course_name", "unit_number", "raw_phrase",
+        "canonical_name", "coverage_type",
+    ]
+    print(df[cols].head(25).to_string(index=False))
+    print("\nTitle-only rows:")
+    title_df = df[df["coverage_type"] == "title_only"]
+    if len(title_df):
+        print(
+            title_df[["course_code", "course_name", "canonical_name"]]
+            .to_string(index=False)
+        )
+    else:
+        print("  (none)")
 
 
 if __name__ == "__main__":
