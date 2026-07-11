@@ -14,8 +14,9 @@ upgrade to embedding-based matching later if exact/fuzzy isn't catching
 enough real-world phrasing):
     1. Normalize the input text (lowercase, strip punctuation/whitespace).
     2. Exact match against canonical_name or any alias.
-    3. If no exact match, fuzzy match (rapidfuzz) against canonical_name
-       and aliases, above a similarity threshold.
+    3. If no exact match, fuzzy match (rapidfuzz token_sort_ratio) against
+       variants of length >= 4, above a similarity threshold. Short
+       variants like "c" / "r" are exact-only to avoid false positives.
     4. Return None if nothing matches well enough — don't force a match.
 """
 
@@ -70,9 +71,22 @@ def match_skill(raw_text: str, lookup: dict, taxonomy: pd.DataFrame) -> str | No
     if normalized in lookup:
         return lookup[normalized]
 
-    # 2. Fuzzy match against all known variants
-    choices = list(lookup.keys())
-    result = process.extractOne(normalized, choices, scorer=fuzz.WRatio)
+    # 2. Fuzzy match — but only for longer strings.
+    # Short taxonomy variants ("c", "r", "go", "ai") cause WRatio to
+    # falsely match unrelated words ("Coding"→C, "Software"→R). Restrict
+    # fuzzy candidates to variants of length >= 4 and require the query
+    # itself to be at least 3 chars; use token_sort_ratio for stricter
+    # whole-string similarity than WRatio's partial matching.
+    if len(normalized) < 3:
+        return None
+
+    fuzzy_choices = [c for c in lookup.keys() if len(c) >= 4]
+    if not fuzzy_choices:
+        return None
+
+    result = process.extractOne(
+        normalized, fuzzy_choices, scorer=fuzz.token_sort_ratio
+    )
     if result and result[1] >= FUZZY_MATCH_THRESHOLD:
         matched_variant = result[0]
         return lookup[matched_variant]

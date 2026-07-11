@@ -63,14 +63,21 @@ def clean_postings(input_path: str) -> pd.DataFrame:
     taxonomy_by_id = taxonomy.set_index("skill_id")
 
     exploded_rows = []
-    unmatched_terms = set()
+    unmatched_counts: dict[str, int] = {}
 
-    for _, row in df.iterrows():
+    for posting_id, row in df.iterrows():
         raw_skills = parse_skills_field(row[skills_col])
+        # Deduplicate skills within a single posting so one posting can't
+        # inflate a skill's count by listing the same term twice.
+        seen_in_posting = set()
         for raw_skill in raw_skills:
             skill_id = match_skill(raw_skill, lookup, taxonomy)
             if skill_id:
+                if skill_id in seen_in_posting:
+                    continue
+                seen_in_posting.add(skill_id)
                 exploded_rows.append({
+                    "posting_id": posting_id,
                     "job_title": row.get(COLUMN_MAP["title_column"]),
                     "location": row.get(COLUMN_MAP["location_column"]),
                     "role_category": row.get(COLUMN_MAP["role_column"]),
@@ -80,24 +87,37 @@ def clean_postings(input_path: str) -> pd.DataFrame:
                     "category": taxonomy_by_id.loc[skill_id, "category"],
                 })
             else:
-                unmatched_terms.add(raw_skill)
+                unmatched_counts[raw_skill] = unmatched_counts.get(raw_skill, 0) + 1
 
     exploded_df = pd.DataFrame(exploded_rows)
+    # Stash total input postings for demand_pct (not unique titles — many
+    # Naukri rows share titles like "Software Engineer").
+    exploded_df.attrs["total_postings"] = len(df)
 
-    if unmatched_terms:
-        print(f"\n{len(unmatched_terms)} unmatched skill terms — consider adding "
-              f"these to data/skill_taxonomy.csv if they're real skills:")
-        for term in sorted(unmatched_terms)[:30]:
-            print(f"  - {term}")
-        if len(unmatched_terms) > 30:
-            print(f"  ...and {len(unmatched_terms) - 30} more")
+    if unmatched_counts:
+        # Print most frequent unmatched terms first — those are the ones
+        # worth adding to the taxonomy.
+        ranked = sorted(unmatched_counts.items(), key=lambda x: (-x[1], x[0]))
+        print(f"\n{len(unmatched_counts)} unmatched skill terms "
+              f"({sum(unmatched_counts.values())} occurrences) — "
+              f"consider adding repeated real skills to data/skill_taxonomy.csv:")
+        for term, count in ranked[:40]:
+            print(f"  - ({count}) {term}")
+        if len(ranked) > 40:
+            print(f"  ...and {len(ranked) - 40} more")
 
     return exploded_df
 
 
 def compute_demand(exploded_df: pd.DataFrame) -> pd.DataFrame:
     """Aggregate into overall skill demand frequency, sorted descending."""
-    total_postings = exploded_df["job_title"].nunique() if len(exploded_df) else 1
+    total_postings = exploded_df.attrs.get("total_postings")
+    if not total_postings:
+        total_postings = (
+            exploded_df["posting_id"].nunique()
+            if "posting_id" in exploded_df.columns and len(exploded_df)
+            else max(exploded_df["job_title"].nunique(), 1) if len(exploded_df) else 1
+        )
     demand = (
         exploded_df.groupby(["skill_id", "canonical_name", "category"])
         .size()
