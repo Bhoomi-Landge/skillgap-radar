@@ -127,8 +127,29 @@ def compute_gap_scores(
 
     # Normalize across the full joined skill set (before umbrella split) so
     # core and umbrella scores share the same 0–100 scale.
-    merged["demand_score"] = _minmax_0_100(merged["posting_count"]).round(2)
-    merged["coverage_score"] = _minmax_0_100(merged["weighted_coverage"]).round(2)
+    demand_raw = _minmax_0_100(merged["posting_count"])
+    coverage_raw = _minmax_0_100(merged["weighted_coverage"])
+
+    # Sanity check: are top-gap "0.0" coverage scores genuinely zero, or
+    # tiny non-zeros that round down at 2 d.p.?
+    check_ids = ["S003", "S019", "S121", "S042", "S064", "S020"]
+    print("\ncoverage_score (6 d.p., pre-round) for selected skills:")
+    for sid in check_ids:
+        rows = merged.loc[merged["skill_id"] == sid]
+        if rows.empty:
+            print(f"  {sid}: NOT IN JOINED TABLE")
+            continue
+        row = rows.iloc[0]
+        raw = float(coverage_raw.loc[row.name])
+        w = float(row["weighted_coverage"])
+        print(
+            f"  {sid} {row['canonical_name']}: "
+            f"coverage_score={raw:.6f}  "
+            f"(weighted_coverage={w:.6f})"
+        )
+
+    merged["demand_score"] = demand_raw.round(2)
+    merged["coverage_score"] = coverage_raw.round(2)
     merged["gap_score"] = (merged["demand_score"] - merged["coverage_score"]).round(2)
 
     cols = [
