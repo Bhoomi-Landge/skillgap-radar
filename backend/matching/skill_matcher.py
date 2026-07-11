@@ -15,7 +15,7 @@ enough real-world phrasing):
     1. Normalize the input text (lowercase, strip punctuation/whitespace).
     2. Exact match against canonical_name or any alias.
     3. If no exact match, fuzzy match (rapidfuzz token_sort_ratio) against
-       variants of length >= 4, above a similarity threshold. Short
+       variants of length >= 4, above a similarity threshold (90). Short
        variants like "c" / "r" are exact-only to avoid false positives.
     4. Return None if nothing matches well enough — don't force a match.
 """
@@ -25,7 +25,7 @@ import pandas as pd
 from rapidfuzz import fuzz, process
 
 TAXONOMY_PATH = "data/skill_taxonomy.csv"
-FUZZY_MATCH_THRESHOLD = 85  # 0-100, tune this once you see real mismatches
+FUZZY_MATCH_THRESHOLD = 90  # 0-100; raised from 85 to cut near-misses like "Working Set"→"networking"
 
 
 def load_taxonomy(path: str = TAXONOMY_PATH) -> pd.DataFrame:

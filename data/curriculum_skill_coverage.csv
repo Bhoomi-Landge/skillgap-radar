@@ -1,0 +1,53 @@
+course_code,course_name,unit_number,raw_phrase,skill_id,canonical_name,category
+PCC-CS301,Data Structure & Algorithms,1,Data Structure & Algorithms,S136,Data Structures,Computer Science Fundamentals
+PCC-CS301,Data Structure & Algorithms,1,Analysis of an Algorithm,S137,Algorithms,Computer Science Fundamentals
+PCC-CS301,Data Structure & Algorithms,2,Data Structure & Algorithms,S136,Data Structures,Computer Science Fundamentals
+PCC-CS301,Data Structure & Algorithms,3,Data Structure & Algorithms,S136,Data Structures,Computer Science Fundamentals
+PCC-CS301,Data Structure & Algorithms,4,Data Structure & Algorithms,S136,Data Structures,Computer Science Fundamentals
+PCC-CS401,Discrete Mathematics,1,Discrete Mathematics,S218,Discrete Mathematics,Computer Science Fundamentals
+PCC-CS401,Discrete Mathematics,2,Discrete Mathematics,S218,Discrete Mathematics,Computer Science Fundamentals
+PCC-CS401,Discrete Mathematics,3,Discrete Mathematics,S218,Discrete Mathematics,Computer Science Fundamentals
+PCC-CS401,Discrete Mathematics,4,Discrete Mathematics,S218,Discrete Mathematics,Computer Science Fundamentals
+PCC-CS401,Discrete Mathematics,5,Discrete Mathematics,S218,Discrete Mathematics,Computer Science Fundamentals
+PCC-CS402,Computer Organization,1,Computer Organization,S219,Computer Organization,Computer Science Fundamentals
+PCC-CS402,Computer Organization,2,Computer Organization,S219,Computer Organization,Computer Science Fundamentals
+PCC-CS402,Computer Organization,2,system design,S143,System Design,Computer Science Fundamentals
+PCC-CS402,Computer Organization,3,Computer Organization,S219,Computer Organization,Computer Science Fundamentals
+PCC-CS402,Computer Organization,4,Computer Organization,S219,Computer Organization,Computer Science Fundamentals
+PCC-CS403,Operating Systems,1,Operating Systems,S139,Operating Systems,Computer Science Fundamentals
+PCC-CS403,Operating Systems,2,Operating Systems,S139,Operating Systems,Computer Science Fundamentals
+PCC-CS403,Operating Systems,3,Operating Systems,S139,Operating Systems,Computer Science Fundamentals
+PCC-CS403,Operating Systems,3,Critical Section,S223,Process Synchronization,Computer Science Fundamentals
+PCC-CS403,Operating Systems,4,Operating Systems,S139,Operating Systems,Computer Science Fundamentals
+PCC-CS403,Operating Systems,4,Deadlock Prevention,S222,Deadlock Management,Computer Science Fundamentals
+PCC-CS403,Operating Systems,5,Operating Systems,S139,Operating Systems,Computer Science Fundamentals
+PCC-CS403,Operating Systems,5,memory management,S224,Memory Management,Computer Science Fundamentals
+PCC-CS403,Operating Systems,6,Operating Systems,S139,Operating Systems,Computer Science Fundamentals
+PCC-CS403,Operating Systems,6,disk scheduling,S225,File Systems,Computer Science Fundamentals
+PCC-CS-404,Design and Analysis of Algorithms,1,Design and Analysis of Algorithms,S137,Algorithms,Computer Science Fundamentals
+PCC-CS-404,Design and Analysis of Algorithms,2,Design and Analysis of Algorithms,S137,Algorithms,Computer Science Fundamentals
+PCC-CS-404,Design and Analysis of Algorithms,3,Design and Analysis of Algorithms,S137,Algorithms,Computer Science Fundamentals
+PCC-CS-404,Design and Analysis of Algorithms,4,Design and Analysis of Algorithms,S137,Algorithms,Computer Science Fundamentals
+PCC-CS-404,Design and Analysis of Algorithms,5,Design and Analysis of Algorithms,S137,Algorithms,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,1,Database Management Systems,S140,DBMS,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,1,system architecture,S143,System Design,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,1,object oriented,S138,Object Oriented Programming,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,2,Database Management Systems,S140,DBMS,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,2,Relational algebra,S226,Relational Algebra,Databases
+PCC-CS501,Database Management Systems,2,open source,S181,Open Source,Tools & Version Control
+PCC-CS501,Database Management Systems,3,Database Management Systems,S140,DBMS,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,4,Database Management Systems,S140,DBMS,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,4,transaction,S228,Transactions,Databases
+PCC-CS501,Database Management Systems,5,Database Management Systems,S140,DBMS,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,6,Database Management Systems,S140,DBMS,Computer Science Fundamentals
+PCC-CS501,Database Management Systems,6,object oriented,S138,Object Oriented Programming,Computer Science Fundamentals
+PCC-CS502,Formal Language & Automata,1,Formal Language & Automata,S221,Theory of Computation,Computer Science Fundamentals
+PCC-CS503,Object Oriented Programming,0,Object Oriented Programming,S138,Object Oriented Programming,Computer Science Fundamentals
+PCC-CS601,Complier Design,1,Complier Design,S220,Compiler Design,Computer Science Fundamentals
+PCC-CS601,Complier Design,1,object oriented,S138,Object Oriented Programming,Computer Science Fundamentals
+PCC-CS602,Computer Networks,1,Computer Networks,S141,Computer Networks,Computer Science Fundamentals
+PCC-CS602,Computer Networks,1,OSI model,S229,OSI Model,Networking
+PCC-CS602,Computer Networks,2,Computer Networks,S141,Computer Networks,Computer Science Fundamentals
+PCC-CS602,Computer Networks,3,Computer Networks,S141,Computer Networks,Computer Science Fundamentals
+PCC-CS602,Computer Networks,4,Computer Networks,S141,Computer Networks,Computer Science Fundamentals
+PCC-CS602,Computer Networks,5,Computer Networks,S141,Computer Networks,Computer Science Fundamentals

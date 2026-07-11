@@ -14,16 +14,16 @@ directly compared, then computes a demand-vs-coverage gap score per skill.
 
 ## Current status
 
-- [x] Skill taxonomy built (`data/skill_taxonomy.csv`) — ~200 skills, 20
-      categories, with aliases for fuzzy matching
+- [x] Skill taxonomy built (`data/skill_taxonomy.csv`) — ~220 skills, with
+      aliases for fuzzy matching + Meta/Umbrella tags
 - [x] Shared matching module (`backend/matching/skill_matcher.py`) — exact +
       fuzzy matching, tested and working
 - [x] Job postings cleaning pipeline (`backend/data_cleaning/clean_job_postings.py`)
       — tested against sample data **and** ~96K real Naukri tech postings
 - [x] Real demand table (`data/job_skill_demand.csv`) — ranked skills from
       thousands of Software Engineering + Data Science postings (Phase 1)
-- [ ] Curriculum PDF extraction (`backend/curriculum_extraction/`) — **stub,
-      build this next.** See docstring in that file for the plan.
+- [x] Curriculum PDF extraction (`backend/curriculum_extraction/`) — AICTE
+      UG CSE model curriculum → `data/curriculum_skill_coverage.csv` (Phase 2)
 - [ ] Gap-score computation (join demand + coverage tables)
 - [ ] Evaluation: manual labeling + precision/recall check
 - [ ] Personal resume-readiness feature
@@ -34,20 +34,24 @@ directly compared, then computes a demand-vs-coverage gap score per skill.
 ```
 skillgap-radar/
 ├── data/
-│   ├── skill_taxonomy.csv        # canonical skill list (done)
-│   ├── sample_job_postings.csv   # small test dataset (12 rows)
-│   └── job_skill_demand.csv      # output of clean_job_postings.py
+│   ├── skill_taxonomy.csv              # canonical skill list
+│   ├── sample_job_postings.csv         # small test dataset (12 rows)
+│   ├── naukri_full_dataset.csv         # gitignored; rebuild via snippet below
+│   ├── job_skill_demand.csv            # demand-side output (Phase 1)
+│   ├── curriculum_skill_coverage.csv   # coverage-side output (Phase 2)
+│   └── curriculum/
+│       └── aicte_cse.pdf               # AICTE UG CSE model curriculum
 ├── backend/
 │   ├── matching/
-│   │   └── skill_matcher.py      # shared exact+fuzzy matching logic
+│   │   └── skill_matcher.py            # shared exact+fuzzy matching logic
 │   ├── data_cleaning/
-│   │   └── clean_job_postings.py # job postings -> demand table (DONE)
+│   │   └── clean_job_postings.py       # job postings -> demand table
 │   ├── curriculum_extraction/
-│   │   └── extract_curriculum_skills.py  # PDF -> coverage table (TODO)
-│   ├── models/                   # MongoDB schemas (not started)
-│   └── app.py                    # Flask API (not started)
-├── frontend/                     # React dashboard (not started)
-├── notebooks/                    # exploratory analysis
+│   │   └── extract_curriculum_skills.py  # PDF -> coverage table
+│   ├── models/                         # MongoDB schemas (not started)
+│   └── app.py                          # Flask API (not started)
+├── frontend/                           # React dashboard (not started)
+├── notebooks/                          # exploratory analysis
 └── requirements.txt
 ```
 
@@ -71,6 +75,11 @@ python backend/data_cleaning/clean_job_postings.py \
 python backend/data_cleaning/clean_job_postings.py \
     --input data/naukri_full_dataset.csv \
     --output data/job_skill_demand.csv
+
+# AICTE CSE curriculum PDF — Phase 2 coverage table
+python backend/curriculum_extraction/extract_curriculum_skills.py \
+    --input data/curriculum/aicte_cse.pdf \
+    --output data/curriculum_skill_coverage.csv
 ```
 
 `data/naukri_full_dataset.csv` is gitignored (too large). Rebuild it from the
@@ -109,11 +118,9 @@ category, not key skills; prefer the HF tech postings above for this project.
 
 1. **Phase 0–1** — taxonomy + job postings demand pipeline on real Naukri
    data. **Done.**
-2. **Phase 2** — curriculum PDF extraction: get AICTE model curriculum
-   PDFs and your college's actual syllabus, implement
-   `extract_curriculum_skills.py` (see docstring for the Cursor prompt to
-   use — the PDF text-splitting logic is dataset-specific so it needs a
-   real PDF in hand to build against).
+2. **Phase 2** — curriculum PDF extraction from AICTE UG CSE model
+   curriculum. **Done** for AICTE; college-specific syllabus (e.g. Don
+   Bosco / University of Mumbai) still optional for a second comparison.
 3. **Phase 3** — join demand + coverage tables, compute gap scores,
    build the dashboard (React, reusing GIS-project dashboard patterns).
 4. **Phase 4** — evaluation: manually label 20-30 postings and 5-10
@@ -162,8 +169,23 @@ needed) is still the path to a broader, less role-filtered corpus.
 
 ### Curriculum
 
-AICTE Model Curriculum PDFs (aicte-india.org) + your college's actual
-syllabus for a second, more specific comparison.
+- **AICTE UG CSE model curriculum (Jan 2018)** saved at
+  `data/curriculum/aicte_cse.pdf` (33 pages).
+  - Intended source: https://www.aicte-india.org/sites/default/files/Model_Curriculum/AICTE%20-%20UG%20CSE.pdf
+  - **Actually downloaded from** the IIIT-Delhi mirror
+    https://www.iiitd.ac.in/sites/default/files/docs/about/AICTE2018-CSE-Curriculum.pdf
+    because the AICTE host failed TLS in this environment (`SSL_ERROR_SYSCALL` /
+    missing issuer cert). Same document content.
+  - Structure verified before coding: professional-core courses headed
+    `PCC-CS### Course Name … Credits`, each broken into **`Module N:`**
+    topic lists (not `Unit N:` as the BUILD_GUIDE guessed — the splitter
+    accepts both). OOP is the exception (bullet list, no module headers).
+  - Pipeline output: `data/curriculum_skill_coverage.csv` (course/unit-level
+    rows with the same `skill_id` / `canonical_name` / `category` columns
+    as the demand table).
+- **College syllabus** (Don Bosco Institute of Technology / University of
+  Mumbai) — not yet ingested; add under `data/curriculum/` when available
+  (may need a second splitting rule if headers differ).
 
 ### Methodology note — umbrella / meta skills
 
