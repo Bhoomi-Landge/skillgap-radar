@@ -25,7 +25,8 @@ directly compared, then computes a demand-vs-coverage gap score per skill.
 - [x] Curriculum PDF extraction (`backend/curriculum_extraction/`) — AICTE
       UG CSE model curriculum → `data/curriculum_skill_coverage.csv`
       (10 detailed_module + 16 title_only courses; Phase 2)
-- [ ] Gap-score computation (join demand + coverage tables)
+- [x] Gap-score computation (`backend/analysis/compute_gap_scores.py`) —
+      demand vs weighted coverage → `data/skill_gap_analysis.csv` (Phase 3)
 - [ ] Evaluation: manual labeling + precision/recall check
 - [ ] Personal resume-readiness feature
 - [ ] Flask API + React dashboard
@@ -40,6 +41,7 @@ skillgap-radar/
 │   ├── naukri_full_dataset.csv         # gitignored; rebuild via snippet below
 │   ├── job_skill_demand.csv            # demand-side output (Phase 1)
 │   ├── curriculum_skill_coverage.csv   # coverage-side output (Phase 2)
+│   ├── skill_gap_analysis.csv          # gap scores (Phase 3)
 │   └── curriculum/
 │       └── aicte_cse.pdf               # AICTE UG CSE model curriculum
 ├── backend/
@@ -49,6 +51,8 @@ skillgap-radar/
 │   │   └── clean_job_postings.py       # job postings -> demand table
 │   ├── curriculum_extraction/
 │   │   └── extract_curriculum_skills.py  # PDF -> coverage table
+│   ├── analysis/
+│   │   └── compute_gap_scores.py       # demand vs coverage gap scores
 │   ├── models/                         # MongoDB schemas (not started)
 │   └── app.py                          # Flask API (not started)
 ├── frontend/                           # React dashboard (not started)
@@ -81,6 +85,12 @@ python backend/data_cleaning/clean_job_postings.py \
 python backend/curriculum_extraction/extract_curriculum_skills.py \
     --input data/curriculum/aicte_cse.pdf \
     --output data/curriculum_skill_coverage.csv
+
+# Gap scores — Phase 3 (excludes umbrella skills from core ranking)
+python backend/analysis/compute_gap_scores.py \
+    --demand data/job_skill_demand.csv \
+    --coverage data/curriculum_skill_coverage.csv \
+    --output data/skill_gap_analysis.csv
 ```
 
 `data/naukri_full_dataset.csv` is gitignored (too large). Rebuild it from the
@@ -122,8 +132,8 @@ category, not key skills; prefer the HF tech postings above for this project.
 2. **Phase 2** — curriculum PDF extraction from AICTE UG CSE model
    curriculum. **Done** for AICTE; college-specific syllabus (e.g. Don
    Bosco / University of Mumbai) still optional for a second comparison.
-3. **Phase 3** — join demand + coverage tables, compute gap scores,
-   build the dashboard (React, reusing GIS-project dashboard patterns).
+3. **Phase 3** — join demand + coverage tables, compute gap scores.
+   **Done** (`data/skill_gap_analysis.csv`). Dashboard still TODO.
 4. **Phase 4** — evaluation: manually label 20-30 postings and 5-10
    curriculum units, measure precision/recall of the matching pipeline
    against your own labels. This is the step that makes it read as
