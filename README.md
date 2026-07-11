@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Skill-Gap Radar
 
 Compares what Indian tech job postings actually demand against what
@@ -109,3 +110,6 @@ once downloaded, adjusting `COLUMN_MAP` in the script if column names differ.
   same shape (skill_id, canonical_name, category, + a count/coverage
   column) so they can be joined with a single `pd.merge()` in the gap-score
   step.
+=======
+# skillgap-radar
+>>>>>>> 0a764083199125edbabb34bbd4e03e9642ec93fe
