@@ -1,0 +1,460 @@
+raw_phrase,occurrence_count,example_course,example_unit,example_source
+ACID property,1,Database Management Systems,4,topic_fragment
+AVL Tree,1,Data Structure & Algorithms,3,topic_fragment
+Access methods,1,Operating Systems,6,topic_fragment
+Address mapping – ARP,1,Computer Networks,3,topic_fragment
+Algebraic Structures with one Binary Operation,1,Discrete Mathematics,4,topic_fragment
+Algebraic Structures with two Binary Operation,1,Discrete Mathematics,4,topic_fragment
+Algorithms and their analysis,1,Data Structure & Algorithms,2,topic_fragment
+Allocation methods (contiguous,1,Operating Systems,6,topic_fragment
+Approximation algorithms,1,Design and Analysis of Algorithms,5,topic_fragment
+Armstrong's axioms,1,Database Management Systems,2,topic_fragment
+Asymptotic Notations,1,Data Structure & Algorithms,1,topic_fragment
+Authorization and access control,1,Database Management Systems,5,topic_fragment
+BOOTP and DHCP–Delivery,1,Computer Networks,3,topic_fragment
+Bad blocks,1,Operating Systems,6,topic_fragment
+Basic Connectives and Truth Tables,1,Discrete Mathematics,3,topic_fragment
+Basic Terminologies: Elementary Data Organizations,1,Data Structure & Algorithms,1,topic_fragment
+Basic concept,1,Operating Systems,5,topic_fragment
+Basic concepts of Cryptography,1,Computer Networks,5,topic_fragment
+Basic concepts of pipelining,1,Computer Organization,3,topic_fragment
+Basic counting techniques-inclusion and exclusion,1,Discrete Mathematics,2,topic_fragment
+Benefits of threads,1,Operating Systems,2,topic_fragment
+Bi-connected component and Articulation Points,1,Discrete Mathematics,5,topic_fragment
+Bijective functions,1,Discrete Mathematics,1,topic_fragment
+Bin Packing,1,Design and Analysis of Algorithms,2,topic_fragment
+Binary Relation,1,Discrete Mathematics,1,topic_fragment
+Binary Tree,1,Data Structure & Algorithms,3,topic_fragment
+Block coding,1,Computer Networks,2,topic_fragment
+Booth multiplier,1,Computer Organization,1,topic_fragment
+Bubble Sort,1,Data Structure & Algorithms,4,topic_fragment
+CPU utilization,1,Operating Systems,2,topic_fragment
+Cartesian Products,1,Discrete Mathematics,1,topic_fragment
+Chomsky and Greibach normal forms,1,Formal Language & Automata,1,topic_fragment
+Circular Queue,1,Data Structure & Algorithms,2,topic_fragment
+Code improvement local optimization,1,Complier Design,1,topic_fragment
+Colouring Edges,1,Discrete Mathematics,5,topic_fragment
+Colouring Vertices,1,Discrete Mathematics,5,topic_fragment
+Colouring maps and Planar Graphs,1,Discrete Mathematics,5,topic_fragment
+Computability classes – P,1,Design and Analysis of Algorithms,4,topic_fragment
+Computability of Algorithms,1,Design and Analysis of Algorithms,4,topic_fragment
+Concept of Operating Systems,1,Operating Systems,1,topic_fragment
+Concept of multithreads,1,Operating Systems,2,topic_fragment
+Concepts on spread spectrum,1,Computer Networks,1,topic_fragment
+Congruence Relation and Quotient Structures,1,Discrete Mathematics,4,topic_fragment
+Connecting LAN and Virtual LAN,1,Computer Networks,1,topic_fragment
+Countable and uncountable Sets,1,Discrete Mathematics,1,topic_fragment
+DDL and DML constructs,1,Database Management Systems,2,topic_fragment
+Data Abstraction,1,Database Management Systems,1,topic_fragment
+Data Definition Language (DDL),1,Database Management Systems,1,topic_fragment
+Data Independence,1,Database Management Systems,1,topic_fragment
+Data warehousing and data mining,1,Database Management Systems,6,topic_fragment
+Database recovery,1,Database Management Systems,4,topic_fragment
+Deadlock detection and Recovery,1,Operating Systems,4,topic_fragment
+Deletion from linked list,1,Data Structure & Algorithms,3,topic_fragment
+Dependency preservation,1,Database Management Systems,2,topic_fragment
+Device controllers,1,Operating Systems,6,topic_fragment
+Device drivers,1,Operating Systems,6,topic_fragment
+Device independent I/O software,1,Operating Systems,6,topic_fragment
+Different states of a Process,1,Operating Systems,2,topic_fragment
+Dinning Philosopher Problem etc,1,Operating Systems,3,topic_fragment
+Directory structure,1,Operating Systems,6,topic_fragment
+Dirty page/Dirty bit – Demand paging,1,Operating Systems,5,topic_fragment
+Disjunctive and Conjunctive Normal Form,1,Discrete Mathematics,4,topic_fragment
+Disk formatting,1,Operating Systems,6,topic_fragment
+Disk reliability,1,Operating Systems,6,topic_fragment
+Disk scheduling - FCFS,1,Operating Systems,6,topic_fragment
+Disk structure,1,Operating Systems,6,topic_fragment
+Distributed databases,1,Database Management Systems,6,topic_fragment
+Domain Name Space (DNS),1,Computer Networks,5,topic_fragment
+Dynamic Programming,1,Design and Analysis of Algorithms,2,topic_fragment
+Equivalence Relation,1,Discrete Mathematics,1,topic_fragment
+Euclidean Algorithm,1,Discrete Mathematics,1,topic_fragment
+Eulerian and Hamiltonian Walks,1,Discrete Mathematics,5,topic_fragment
+Event Counters,1,Operating Systems,3,topic_fragment
+File System structure,1,Operating Systems,6,topic_fragment
+File Transfer Protocol (FTP),1,Computer Networks,5,topic_fragment
+File operation,1,Operating Systems,6,topic_fragment
+File types,1,Operating Systems,6,topic_fragment
+Finite and infinite Sets,1,Discrete Mathematics,1,topic_fragment
+First in First Out (FIFO),1,Operating Systems,5,topic_fragment
+Forward Proof,1,Discrete Mathematics,3,topic_fragment
+Forwarding and Unicast Routing protocols,1,Computer Networks,3,topic_fragment
+Foundation and Scheduling objectives,1,Operating Systems,2,topic_fragment
+Free and Cyclic Monoids and Groups,1,Discrete Mathematics,4,topic_fragment
+Free-space management (bit vector,1,Operating Systems,6,topic_fragment
+Generations of Operating systems,1,Operating Systems,1,topic_fragment
+Go back – N ARQ,1,Computer Networks,2,topic_fragment
+Graph Colouring,1,Discrete Mathematics,5,topic_fragment
+Graphs and their properties,1,Discrete Mathematics,5,topic_fragment
+Hamming Distance,1,Computer Networks,2,topic_fragment
+Hashing. Graph: Basic Terminologies and Representations,1,Data Structure & Algorithms,4,topic_fragment
+Header nodes,1,Data Structure & Algorithms,3,topic_fragment
+Heap Sort,1,Data Structure & Algorithms,4,topic_fragment
+I/O device interface,1,Computer Organization,2,topic_fragment
+I/O device interfaces – SCII,1,Computer Organization,2,topic_fragment
+I/O devices,1,Operating Systems,6,topic_fragment
+I/O transfers–program controlled,1,Computer Organization,2,topic_fragment
+Identities of Boolean Algebra,1,Discrete Mathematics,4,topic_fragment
+Illustrations of these techniques for Problem-Solving,1,Design and Analysis of Algorithms,2,topic_fragment
+Image of a Set,1,Discrete Mathematics,1,topic_fragment
+Insertion Sort,1,Data Structure & Algorithms,4,topic_fragment
+Insertion into,1,Data Structure & Algorithms,3,topic_fragment
+Intrusion detection,1,Database Management Systems,5,topic_fragment
+Inverse and Composite Function,1,Discrete Mathematics,1,topic_fragment
+Join strategies,1,Database Management Systems,2,topic_fragment
+LALR(1) grammars and bottom-up parsing,1,Complier Design,1,topic_fragment
+LALR(1) parser generator (yacc,1,Complier Design,1,topic_fragment
+LL(1) gram-mars and top-down parsing,1,Complier Design,1,topic_fragment
+Leaky Bucket and Token Bucket algorithm,1,Computer Networks,4,topic_fragment
+Linked representation of Stack and Queue,1,Data Structure & Algorithms,3,topic_fragment
+List Colouring,1,Discrete Mathematics,5,topic_fragment
+Locking and timestamp based schedulers,1,Database Management Systems,4,topic_fragment
+Logical Implication,1,Discrete Mathematics,3,topic_fragment
+Logical addressing – IPV4,1,Computer Networks,3,topic_fragment
+Logical and Physical address map,1,Operating Systems,5,topic_fragment
+Logical databases,1,Database Management Systems,6,topic_fragment
+MAC and RBAC models,1,Database Management Systems,5,topic_fragment
+Merge Sort,1,Data Structure & Algorithms,4,topic_fragment
+Message Passing,1,Operating Systems,3,topic_fragment
+Minimum Spanning Tree,1,Design and Analysis of Algorithms,3,topic_fragment
+Multi-version and optimistic Concurrency Control schemes,1,Database Management Systems,4,topic_fragment
+Multiple access protocols -Pure ALOHA,1,Computer Networks,2,topic_fragment
+Multiplexing - Frequency division,1,Computer Networks,1,topic_fragment
+Mutual Exclusion,1,Operating Systems,3,topic_fragment
+NP-complete and NP-hard. Cook’s theorem,1,Design and Analysis of Algorithms,4,topic_fragment
+Necessary and sufficient conditions for Deadlock,1,Operating Systems,4,topic_fragment
+Network Flow Algorithm,1,Design and Analysis of Algorithms,3,topic_fragment
+Normal Subgroups,1,Discrete Mathematics,4,topic_fragment
+Normal forms,1,Database Management Systems,2,topic_fragment
+OS Services,1,Operating Systems,1,topic_fragment
+Object oriented and object relational databases,1,Database Management Systems,6,topic_fragment
+Operations and Laws of Sets,1,Discrete Mathematics,1,topic_fragment
+Page fault,1,Operating Systems,5,topic_fragment
+Partial Ordering Relation,1,Discrete Mathematics,1,topic_fragment
+Perfect Graph,1,Discrete Mathematics,5,topic_fragment
+Performance measurements of Algorithm,1,Design and Analysis of Algorithms,1,topic_fragment
+Permutation Groups,1,Discrete Mathematics,4,topic_fragment
+Peterson’s Solution,1,Operating Systems,3,topic_fragment
+Pre-emptive and Non pre-emptive,1,Operating Systems,2,topic_fragment
+Prime Numbers,1,Discrete Mathematics,1,topic_fragment
+Priority Queue,1,Data Structure & Algorithms,2,topic_fragment
+Process Control Block (PCB),1,Operating Systems,2,topic_fragment
+Process Relationship,1,Operating Systems,2,topic_fragment
+Process State transitions,1,Operating Systems,2,topic_fragment
+Process to Process Communication,1,Computer Networks,4,topic_fragment
+Proof Methods and Strategies,1,Discrete Mathematics,3,topic_fragment
+Proof by Contradiction,1,Discrete Mathematics,3,topic_fragment
+Proof by Contraposition,1,Discrete Mathematics,3,topic_fragment
+Proof of Necessity and Sufficiency,1,Discrete Mathematics,3,topic_fragment
+Protection and sharing,1,Operating Systems,5,topic_fragment
+Protocols and Standards,1,Computer Networks,1,topic_fragment
+Quality of Service,1,Computer Networks,4,topic_fragment
+Query equivalence,1,Database Management Systems,2,topic_fragment
+Quick Sort,1,Data Structure & Algorithms,4,topic_fragment
+RTL interpretation of instructions,1,Computer Organization,1,topic_fragment
+Race Conditions,1,Operating Systems,3,topic_fragment
+Random Access,1,Computer Networks,2,topic_fragment
+Randomized algorithms,1,Design and Analysis of Algorithms,5,topic_fragment
+Reader’s & Writer Problem,1,Operating Systems,3,topic_fragment
+Real Time scheduling: RM and EDF,1,Operating Systems,2,topic_fragment
+Recursion tree method and Masters’ theorem,1,Design and Analysis of Algorithms,1,topic_fragment
+Recursive definition,1,Discrete Mathematics,1,topic_fragment
+Representation of Boolean Function,1,Discrete Mathematics,4,topic_fragment
+Response Time,1,Operating Systems,2,topic_fragment
+Rules of Inference,1,Discrete Mathematics,3,topic_fragment
+SCTP Congestion Control,1,Computer Networks,4,topic_fragment
+Second Chance (SC),1,Operating Systems,5,topic_fragment
+Selective Repeat ARQ,1,Computer Networks,2,topic_fragment
+Semi Groups,1,Discrete Mathematics,4,topic_fragment
+Serializability of scheduling,1,Database Management Systems,4,topic_fragment
+Shortest distances,1,Discrete Mathematics,5,topic_fragment
+Shortest path algorithms,1,Design and Analysis of Algorithms,3,topic_fragment
+Simple Queue,1,Data Structure & Algorithms,2,topic_fragment
+Singly linked lists: Representation in memory,1,Data Structure & Algorithms,3,topic_fragment
+Size of a Set,1,Discrete Mathematics,1,topic_fragment
+Sliding Window,1,Computer Networks,2,topic_fragment
+Slotted ALOHA,1,Computer Networks,2,topic_fragment
+Standard NP-complete problems and Reduction techniques,1,Design and Analysis of Algorithms,4,topic_fragment
+Strict Alternation,1,Operating Systems,3,topic_fragment
+Structure of an OS-Layered,1,Operating Systems,1,topic_fragment
+Sub Graph,1,Discrete Mathematics,5,topic_fragment
+Sum and Product of Functions,1,Discrete Mathematics,1,topic_fragment
+System Calls,1,Operating Systems,1,topic_fragment
+TMs as enumerators. Undecidability: Church-Turing thesis,1,Formal Language & Automata,1,topic_fragment
+The Fundamental Theorem of Arithmetic,1,Discrete Mathematics,1,topic_fragment
+The Laws of Logic,1,Discrete Mathematics,3,topic_fragment
+The Producer\ Consumer Problem,1,Operating Systems,3,topic_fragment
+Time and space trade-offs,1,Design and Analysis of Algorithms,1,topic_fragment
+Time division and Wave division,1,Computer Networks,1,topic_fragment
+Topological sorting,1,Design and Analysis of Algorithms,3,topic_fragment
+Transitive closure,1,Design and Analysis of Algorithms,3,topic_fragment
+Transmission Control Protocol (TCP),1,Computer Networks,4,topic_fragment
+Tuple and domain relational calculus,1,Database Management Systems,2,topic_fragment
+Turnaround Time,1,Operating Systems,2,topic_fragment
+Types of Operating Systems,1,Operating Systems,1,topic_fragment
+Types of Schedulers,1,Operating Systems,2,topic_fragment
+Types of threads,1,Operating Systems,2,topic_fragment
+User Datagram Protocol (UDP),1,Computer Networks,4,topic_fragment
+Validity and Satisfiability,1,Discrete Mathematics,3,topic_fragment
+Various Connection Topology,1,Computer Networks,1,topic_fragment
+Various states,1,Operating Systems,2,topic_fragment
+Waiting Time,1,Operating Systems,2,topic_fragment
+Web databases,1,Database Management Systems,6,topic_fragment
+Wired LAN,1,Computer Networks,1,topic_fragment
+Wireless LANs,1,Computer Networks,1,topic_fragment
+Working Set,1,Operating Systems,5,topic_fragment
+abstraction function. Implementing operations,1,Object Oriented Programming,0,topic_fragment
+address map memory,1,Operating Systems,5,keybert
+addressing modes,1,Computer Organization,1,topic_fragment
+adt stack,1,Data Structure & Algorithms,2,keybert
+advanced topics,1,Design and Analysis of Algorithms,5,keybert
+algorithm deadlock,1,Operating Systems,4,keybert
+algorithm time,1,Design and Analysis of Algorithms,1,keybert
+algorithmic strategies brute,1,Design and Analysis of Algorithms,2,keybert
+algorithms and analysis,1,Data Structure & Algorithms,3,topic_fragment
+algorithms depth search,1,Design and Analysis of Algorithms,3,keybert
+algorithms file management,1,Operating Systems,6,keybert
+ambiguity and LR parsing,1,Complier Design,1,topic_fragment
+ambiguity in CFG,1,Formal Language & Automata,1,topic_fragment
+analysis algorithm asymptotic,1,Design and Analysis of Algorithms,1,keybert
+analysis trees basic,1,Data Structure & Algorithms,3,keybert
+application,1,Computer Networks,5,keybert
+approximation,1,Design and Analysis of Algorithms,5,keybert
+architecture data,1,Database Management Systems,1,keybert
+arp rarp bootp,1,Computer Networks,3,keybert
+authentication authorization access,1,Database Management Systems,5,keybert
+average and worst-case behavior,1,Design and Analysis of Algorithms,1,topic_fragment
+banker algorithm deadlock,1,Operating Systems,4,keybert
+basic concepts cryptography,1,Computer Networks,5,keybert
+basic counting techniques,1,Discrete Mathematics,2,keybert
+bernstein theorem principles,1,Discrete Mathematics,1,keybert
+bfs shortest path,1,Design and Analysis of Algorithms,3,keybert
+binary search tree,1,Data Structure & Algorithms,3,keybert
+bison)Semantic Analysis: Attribute grammars,1,Complier Design,1,topic_fragment
+boolean algebra duality,1,Discrete Mathematics,4,keybert
+boolean ring identities,1,Discrete Mathematics,4,keybert
+cache memory,1,Computer Organization,4,topic_fragment
+cache size vs,1,Computer Organization,4,keybert
+cache size vs. block size,1,Computer Organization,4,topic_fragment
+calculus sql3 ddl,1,Database Management Systems,2,keybert
+carry look-ahead adder,1,Computer Organization,1,topic_fragment
+carry save multiplier,1,Computer Organization,1,topic_fragment
+cfg languages cfl,1,Formal Language & Automata,1,keybert
+chomsky hierarchy languages,1,Formal Language & Automata,1,keybert
+classical ipc,1,Operating Systems,3,keybert
+combination,1,Discrete Mathematics,2,keybert
+common cpus data,1,Computer Organization,1,keybert
+complexity analysis adt,1,Data Structure & Algorithms,2,keybert
+computability classes,1,Design and Analysis of Algorithms,4,keybert
+computer arithmetic,1,Computer Organization,1,keybert
+concept hierarchical memory,1,Computer Organization,4,keybert
+concept of hierarchical memory organization,1,Computer Organization,4,topic_fragment
+concepts pipelining,1,Computer Organization,3,keybert
+concrete invariant,1,Object Oriented Programming,0,topic_fragment
+concurrency control acid,1,Database Management Systems,4,keybert
+congestion control quality,1,Computer Networks,4,keybert
+consumer problem semaphores,1,Operating Systems,3,keybert
+cpu control unit,1,Computer Organization,2,keybert
+dac mac,1,Database Management Systems,5,keybert
+data abstraction,1,Complier Design,1,topic_fragment
+data flow,1,Computer Networks,1,keybert
+data link,1,Computer Networks,2,keybert
+data manipulation operations,1,Database Management Systems,1,topic_fragment
+data models integrity,1,Database Management Systems,1,keybert
+data types specification,1,Object Oriented Programming,0,keybert
+data-flow dependence etc,1,Complier Design,1,topic_fragment
+databases distributed databases,1,Database Management Systems,6,keybert
+datagram protocol udp,1,Computer Networks,4,keybert
+deadlock detection recovery,1,Operating Systems,4,keybert
+deadlocks definition necessary,1,Operating Systems,4,keybert
+definition language ddl,1,Database Management Systems,1,keybert
+definition properties and Example,1,Discrete Mathematics,5,topic_fragment
+deletion traversal analysis,1,Data Structure & Algorithms,1,keybert
+design implement compiler,1,Complier Design,1,keybert
+deterministic pushdown automata,1,Formal Language & Automata,1,topic_fragment
+dfs breadth,1,Design and Analysis of Algorithms,3,keybert
+dhcp,1,Computer Networks,3,keybert
+directory implementation (linear list,1,Operating Systems,6,topic_fragment
+disadvantages paging virtual,1,Operating Systems,5,keybert
+disk management disk,1,Operating Systems,6,keybert
+domain relational calculus,1,Database Management Systems,2,keybert
+efficiency performance disk,1,Operating Systems,6,keybert
+etc. Division restoring and non-restoring techniques,1,Computer Organization,1,topic_fragment
+etc. multiplication – shift-andadd,1,Computer Organization,1,topic_fragment
+example rooted trees,1,Discrete Mathematics,5,keybert
+exclusion pigeon,1,Discrete Mathematics,2,keybert
+finite automata,1,Complier Design,1,topic_fragment
+finite automata properties,1,Formal Language & Automata,1,keybert
+fixed and floating point representations,1,Computer Organization,1,topic_fragment
+floating point arithmetic,1,Computer Organization,1,topic_fragment
+from regular expressions to finite automata,1,Complier Design,1,topic_fragment
+functional blocks computer,1,Computer Organization,1,keybert
+fundamentals block coding,1,Computer Networks,2,keybert
+global optimization,1,Complier Design,1,topic_fragment
+grammars equivalence turing,1,Formal Language & Automata,1,keybert
+graph colouring colouring,1,Discrete Mathematics,5,keybert
+graph definition,1,Discrete Mathematics,5,keybert
+graphical programming scala,1,Object Oriented Programming,0,keybert
+graphs properties degree,1,Discrete Mathematics,5,keybert
+hard cook theorem,1,Design and Analysis of Algorithms,4,keybert
+hardware solution,1,Operating Systems,3,keybert
+hash table),1,Operating Systems,6,topic_fragment
+hashing,1,Database Management Systems,3,keybert
+hashing objective,1,Data Structure & Algorithms,4,keybert
+hole principle permutation,1,Discrete Mathematics,2,keybert
+hypothetical cpu,1,Computer Organization,2,keybert
+imperative programming languages,1,Complier Design,1,keybert
+implement adt,1,Object Oriented Programming,0,keybert
+implementing oo,1,Object Oriented Programming,0,keybert
+indices,1,Database Management Systems,3,keybert
+induction ordering,1,Discrete Mathematics,1,keybert
+input-output subsystems,1,Computer Organization,1,topic_fragment
+instruction execution cycle,1,Computer Organization,1,topic_fragment
+integrity constraints,1,Database Management Systems,1,topic_fragment
+inter process,1,Operating Systems,3,keybert
+interrupt driven and DMA,1,Computer Organization,2,topic_fragment
+introduction x86,1,Computer Organization,2,keybert
+ipv4 ipv6 address,1,Computer Networks,3,keybert
+lalr grammars parsing,1,Complier Design,1,keybert
+language dml data,1,Database Management Systems,1,keybert
+languages and grammars,1,Formal Language & Automata,1,topic_fragment
+layer domain space,1,Computer Networks,5,keybert
+layer error detection,1,Computer Networks,2,keybert
+layer process process,1,Computer Networks,4,keybert
+linear search binary,1,Data Structure & Algorithms,1,keybert
+linked list,1,Operating Systems,6,topic_fragment
+linked list operations,1,Data Structure & Algorithms,3,keybert
+lists operations algorithms,1,Data Structure & Algorithms,3,keybert
+locking timestamp,1,Database Management Systems,4,keybert
+logical databases web,1,Database Management Systems,6,keybert
+loop optimization,1,Complier Design,1,topic_fragment
+mapping functions,1,Computer Organization,4,topic_fragment
+memory access principles,1,Operating Systems,6,keybert
+memory allocation,1,Complier Design,1,topic_fragment
+memory hardware,1,Operating Systems,5,keybert
+memory interleaving,1,Computer Organization,4,keybert
+memory interleaving concept,1,Computer Organization,4,keybert
+memory technologies memory,1,Computer Organization,2,keybert
+methodologies design algorithms,1,Design and Analysis of Algorithms,2,keybert
+methods hashing graph,1,Data Structure & Algorithms,4,keybert
+microkernel operating systems,1,Operating Systems,1,keybert
+morphism,1,Discrete Mathematics,4,keybert
+multiple access,1,Computer Networks,2,keybert
+multiprocessor scheduling real,1,Operating Systems,2,keybert
+network layer switching,1,Computer Networks,3,keybert
+network model,1,Database Management Systems,1,topic_fragment
+np space,1,Design and Analysis of Algorithms,5,keybert
+object identity,1,Object Oriented Programming,0,topic_fragment
+object relational databases,1,Database Management Systems,6,keybert
+operation directory structure,1,Operating Systems,6,keybert
+operation page allocation,1,Operating Systems,5,keybert
+operations on it and algorithmic analysis,1,Data Structure & Algorithms,3,topic_fragment
+operator grammars,1,Complier Design,1,topic_fragment
+organization cache,1,Computer Organization,4,keybert
+os layered,1,Operating Systems,1,keybert
+packing knap sack,1,Design and Analysis of Algorithms,2,keybert
+paging virtual,1,Operating Systems,5,keybert
+parallel processors introduction,1,Computer Organization,3,keybert
+parameter passing,1,Complier Design,1,topic_fragment
+parse trees,1,Formal Language & Automata,1,topic_fragment
+parser generator yacc,1,Complier Design,1,keybert
+permutation and combination,1,Discrete Mathematics,2,topic_fragment
+pigeon-hole principle,1,Discrete Mathematics,2,topic_fragment
+pipeline,1,Computer Organization,3,keybert
+principle recursive definition,1,Discrete Mathematics,1,keybert
+privileged and non-privileged instructions,1,Computer Organization,2,topic_fragment
+problems np,1,Design and Analysis of Algorithms,5,keybert
+problems reader writer,1,Operating Systems,3,keybert
+problems reduction techniques,1,Design and Analysis of Algorithms,4,keybert
+processes definition process,1,Operating Systems,2,keybert
+processors concurrent,1,Computer Organization,3,keybert
+productions and derivation,1,Formal Language & Automata,1,topic_fragment
+program controlled interrupt,1,Computer Organization,2,keybert
+proof methods strategies,1,Discrete Mathematics,3,keybert
+properties of regular languages,1,Formal Language & Automata,1,topic_fragment
+propositional,1,Discrete Mathematics,3,keybert
+protocol,1,Computer Networks,4,keybert
+protocol ftp,1,Computer Networks,5,keybert
+protocols pure aloha,1,Computer Networks,2,keybert
+protocols standards osi,1,Computer Networks,1,keybert
+pumping lemma for context-free languages,1,Formal Language & Automata,1,topic_fragment
+pumping lemma for regular languages,1,Formal Language & Automata,1,topic_fragment
+push-down automata,1,Complier Design,1,topic_fragment
+pushdown automata context,1,Formal Language & Automata,1,keybert
+query languages,1,Database Management Systems,2,keybert
+query optimization algorithms,1,Database Management Systems,2,keybert
+queue types,1,Data Structure & Algorithms,2,keybert
+queues algorithms,1,Data Structure & Algorithms,2,keybert
+randomized algorithms class,1,Design and Analysis of Algorithms,5,keybert
+rbac models intrusion,1,Database Management Systems,5,keybert
+recursion tree,1,Design and Analysis of Algorithms,1,keybert
+registers instruction execution,1,Computer Organization,1,keybert
+regular expressions,1,Complier Design,1,topic_fragment
+relational and object oriented data models,1,Database Management Systems,1,topic_fragment
+relational object oriented,1,Database Management Systems,1,keybert
+replacement algorithms,1,Computer Organization,4,topic_fragment
+ripple carry adder,1,Computer Organization,1,topic_fragment
+rooted trees,1,Discrete Mathematics,5,topic_fragment
+satisfiability basic connectives,1,Discrete Mathematics,3,keybert
+scanner generator (lex,1,Complier Design,1,topic_fragment
+scheduling criteria cpu,1,Operating Systems,2,keybert
+searching,1,Data Structure & Algorithms,1,keybert
+security,1,Database Management Systems,5,keybert
+serializability,1,Database Management Systems,4,keybert
+server relational database,1,Database Management Systems,2,keybert
+sets cartesian,1,Discrete Mathematics,1,keybert
+solving bin,1,Design and Analysis of Algorithms,2,keybert
+sort heap sort,1,Data Structure & Algorithms,4,keybert
+sort performance comparison,1,Data Structure & Algorithms,4,keybert
+speedup pipeline hazards,1,Computer Organization,3,keybert
+sql injection,1,Database Management Systems,5,keybert
+stack operations,1,Data Structure & Algorithms,2,keybert
+storage strategies,1,Database Management Systems,3,keybert
+strategies,1,Database Management Systems,3,keybert
+structures binary,1,Discrete Mathematics,4,keybert
+subgroups algebraic structures,1,Discrete Mathematics,4,keybert
+substitution method recursion,1,Design and Analysis of Algorithms,1,keybert
+sufficient conditions deadlock,1,Operating Systems,4,keybert
+switching thread definition,1,Operating Systems,2,keybert
+syntax directed definition,1,Complier Design,1,topic_fragment
+syntax tree,1,Complier Design,1,keybert
+systems concept virtual,1,Operating Systems,1,keybert
+tables logical equivalence,1,Discrete Mathematics,3,keybert
+tcp sctp congestion,1,Computer Networks,4,keybert
+techniques complexity,1,Data Structure & Algorithms,1,keybert
+techniques inclusion,1,Discrete Mathematics,2,keybert
+techniques terminology proof,1,Discrete Mathematics,3,keybert
+terminologies elementary data,1,Data Structure & Algorithms,1,keybert
+the universal and diagonalization languages,1,Formal Language & Automata,1,topic_fragment
+theorem arithmetic,1,Discrete Mathematics,1,keybert
+theorem standard np,1,Design and Analysis of Algorithms,4,keybert
+thread definition various,1,Operating Systems,2,keybert
+threaded binary tree,1,Data Structure & Algorithms,3,keybert
+throughput and speedup,1,Computer Organization,3,topic_fragment
+tractable intractable problems,1,Design and Analysis of Algorithms,4,keybert
+transmission media,1,Computer Networks,1,keybert
+traversal algorithms,1,Data Structure & Algorithms,4,keybert
+traversal etc,1,Data Structure & Algorithms,1,topic_fragment
+tree topological sorting,1,Design and Analysis of Algorithms,3,keybert
+trees,1,Database Management Systems,3,keybert
+trees and sorting,1,Discrete Mathematics,5,topic_fragment
+trees prefix codes,1,Discrete Mathematics,5,keybert
+tsp heuristics characteristics,1,Design and Analysis of Algorithms,2,keybert
+undecidable problems about languages,1,Formal Language & Automata,1,topic_fragment
+unicast routing protocols,1,Computer Networks,3,keybert
+unit instruction set,1,Computer Organization,1,keybert
+universal Turing machine,1,Formal Language & Automata,1,topic_fragment
+unix windows,1,Operating Systems,1,keybert
+using java,1,Object Oriented Programming,0,keybert
+utilization multiplexing,1,Computer Networks,1,keybert
+value return,1,Complier Design,1,topic_fragment
+variants of Turing machines,1,Formal Language & Automata,1,topic_fragment
+version optimistic concurrency,1,Database Management Systems,4,keybert
+virtual lan techniques,1,Computer Networks,1,keybert
+virtual machine,1,Operating Systems,1,keybert
+warehousing data,1,Database Management Systems,6,keybert
+warehousing data mining,1,Database Management Systems,6,keybert
+weighted trees and prefix codes,1,Discrete Mathematics,5,topic_fragment
+write policies,1,Computer Organization,4,topic_fragment
+www http snmp,1,Computer Networks,5,keybert

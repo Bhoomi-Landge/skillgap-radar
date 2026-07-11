@@ -245,7 +245,11 @@ def lexicon_hits(unit_text: str, lookup: dict, taxonomy_by_id) -> list[str]:
     return hits
 
 
-def build_curriculum_skill_table(pdf_path: str, top_n: int = 5) -> pd.DataFrame:
+def build_curriculum_skill_table(
+    pdf_path: str,
+    top_n: int = 5,
+    unmatched_path: str | None = "data/curriculum_unmatched_terms.csv",
+) -> pd.DataFrame:
     """
     Full pipeline: PDF → units → candidate phrases → taxonomy matches.
 
@@ -254,6 +258,11 @@ def build_curriculum_skill_table(pdf_path: str, top_n: int = 5) -> pd.DataFrame:
       2. KeyBERT top_n keyphrases
       3. comma/semicolon topic-list fragments from the syllabus text
       4. direct lexicon hits of taxonomy variants inside the unit text
+
+    Every candidate that fails match_skill() (threshold 90) is counted and,
+    when unmatched_path is set, written to a CSV for review:
+        raw_phrase, occurrence_count, example_course, example_unit,
+        example_source
 
     Output columns (row-level matches, ready to aggregate later):
         course_code, course_name, unit_number, raw_phrase,
@@ -272,29 +281,48 @@ def build_curriculum_skill_table(pdf_path: str, top_n: int = 5) -> pd.DataFrame:
     taxonomy_by_id = taxonomy.set_index("skill_id")
 
     rows: list[dict] = []
-    unmatched: dict[str, int] = {}
+    # phrase -> {count, example_course, example_unit, example_source}
+    unmatched: dict[str, dict] = {}
     # Deduplicate by (course, unit, skill_id) — keep first raw_phrase that matched.
     seen_skill_keys: set[tuple] = set()
 
     for unit in units:
-        candidates: list[str] = [unit["course_name"]]
-        candidates.extend(extract_keyphrases(unit["text"], top_n=top_n))
-        candidates.extend(topic_list_phrases(unit["text"]))
-        candidates.extend(lexicon_hits(unit["text"], lookup, taxonomy_by_id))
+        tagged_candidates: list[tuple[str, str]] = [
+            (unit["course_name"], "course_name")
+        ]
+        tagged_candidates.extend(
+            (p, "keybert") for p in extract_keyphrases(unit["text"], top_n=top_n)
+        )
+        tagged_candidates.extend(
+            (p, "topic_fragment") for p in topic_list_phrases(unit["text"])
+        )
+        tagged_candidates.extend(
+            (p, "lexicon")
+            for p in lexicon_hits(unit["text"], lookup, taxonomy_by_id)
+        )
 
         # Deduplicate candidate strings (case-insensitive) preserving order.
         seen_phrases: set[str] = set()
-        unique_candidates: list[str] = []
-        for phrase in candidates:
+        unique_candidates: list[tuple[str, str]] = []
+        for phrase, source in tagged_candidates:
             key = phrase.lower().strip()
             if key and key not in seen_phrases:
                 seen_phrases.add(key)
-                unique_candidates.append(phrase.strip())
+                unique_candidates.append((phrase.strip(), source))
 
-        for phrase in unique_candidates:
+        for phrase, source in unique_candidates:
             skill_id = match_skill(phrase, lookup, taxonomy)
             if not skill_id:
-                unmatched[phrase] = unmatched.get(phrase, 0) + 1
+                entry = unmatched.get(phrase)
+                if entry is None:
+                    unmatched[phrase] = {
+                        "occurrence_count": 1,
+                        "example_course": unit["course_name"],
+                        "example_unit": unit["unit_number"],
+                        "example_source": source,
+                    }
+                else:
+                    entry["occurrence_count"] += 1
                 continue
 
             # Umbrella tags add little coverage signal for gap analysis.
@@ -316,14 +344,36 @@ def build_curriculum_skill_table(pdf_path: str, top_n: int = 5) -> pd.DataFrame:
                 "category": taxonomy_by_id.loc[skill_id, "category"],
             })
 
-    if unmatched:
-        ranked = sorted(unmatched.items(), key=lambda x: (-x[1], x[0]))
-        print(f"\n{len(unmatched)} unmatched curriculum phrases "
-              f"({sum(unmatched.values())} occurrences) — sample:")
-        for term, count in ranked[:25]:
-            print(f"  - ({count}) {term}")
-        if len(ranked) > 25:
-            print(f"  ...and {len(ranked) - 25} more")
+    unmatched_df = pd.DataFrame([
+        {
+            "raw_phrase": phrase,
+            "occurrence_count": meta["occurrence_count"],
+            "example_course": meta["example_course"],
+            "example_unit": meta["example_unit"],
+            "example_source": meta["example_source"],
+        }
+        for phrase, meta in unmatched.items()
+    ])
+    if len(unmatched_df):
+        unmatched_df = unmatched_df.sort_values(
+            ["occurrence_count", "raw_phrase"], ascending=[False, True]
+        ).reset_index(drop=True)
+
+    if unmatched_path:
+        Path(unmatched_path).parent.mkdir(parents=True, exist_ok=True)
+        unmatched_df.to_csv(unmatched_path, index=False)
+        print(f"\nWrote {len(unmatched_df)} unmatched phrases to {unmatched_path}")
+
+    if len(unmatched_df):
+        print(f"\nTop 30 unmatched curriculum phrases "
+              f"(of {len(unmatched_df)} distinct, "
+              f"{int(unmatched_df['occurrence_count'].sum())} occurrences):")
+        for _, row in unmatched_df.head(30).iterrows():
+            print(
+                f"  - ({row['occurrence_count']}) {row['raw_phrase']}  "
+                f"[{row['example_source']} | {row['example_course']} "
+                f"unit {row['example_unit']}]"
+            )
 
     df = pd.DataFrame(rows)
     print(f"\nParsed {len(units)} course/module units from {pdf_path}")
@@ -347,6 +397,11 @@ def main():
         help="Output CSV path",
     )
     parser.add_argument(
+        "--unmatched-output",
+        default="data/curriculum_unmatched_terms.csv",
+        help="CSV of candidate phrases that did not match the taxonomy",
+    )
+    parser.add_argument(
         "--top-n",
         type=int,
         default=5,
@@ -354,7 +409,11 @@ def main():
     )
     args = parser.parse_args()
 
-    df = build_curriculum_skill_table(args.input, top_n=args.top_n)
+    df = build_curriculum_skill_table(
+        args.input,
+        top_n=args.top_n,
+        unmatched_path=args.unmatched_output,
+    )
     if df.empty:
         raise SystemExit("No skills matched — check PDF structure / taxonomy.")
 
