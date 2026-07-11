@@ -1,0 +1,234 @@
+skill_id,canonical_name,category,demand_score,coverage_score,gap_score
+S003,JavaScript,Programming Languages,100.0,0.0,100.0
+S019,HTML,Web Frontend,63.83,0.0,63.83
+S121,Agile,Tools & Project Management,52.74,0.0,52.74
+S167,Computer Science,Computer Science Fundamentals,50.19,0.0,50.19
+S042,MySQL,Databases,46.25,0.0,46.25
+S064,Git,Tools & Version Control,45.9,0.0,45.9
+S020,CSS,Web Frontend,44.66,0.0,44.66
+S105,Automation Testing,Testing & QA,43.24,0.0,43.24
+S152,Frontend Development,Web Frontend,43.21,0.0,43.21
+S053,SQL,Databases,42.85,0.0,42.85
+S024,jQuery,Web Frontend,42.43,0.0,42.43
+S001,Python,Programming Languages,42.25,0.0,42.25
+S002,Java,Programming Languages,41.2,0.0,41.2
+S161,Debugging,Computer Science Fundamentals,38.07,0.0,38.07
+S005,C,Programming Languages,37.68,0.0,37.68
+S172,Analytical Skills,Business & Analytics Tools,37.28,0.0,37.28
+S067,Linux,Operating Systems,35.23,0.0,35.23
+S011,PHP,Programming Languages,34.01,0.0,34.01
+S153,Backend Development,Backend & Frameworks,33.62,0.0,33.62
+S098,REST API,APIs & Architecture,31.45,0.0,31.45
+S006,C++,Programming Languages,30.99,0.0,30.99
+S127,SAP,Business & Analytics Tools,30.44,0.0,30.44
+S170,Troubleshooting,Computer Science Fundamentals,29.94,0.0,29.94
+S078,Data Analysis,Data Science & ML,35.07,6.67,28.4
+S169,Web Technologies,Web Frontend,27.04,0.0,27.04
+S046,Oracle Database,Databases,24.9,0.0,24.9
+S160,Project Management,Tools & Project Management,24.8,0.0,24.8
+S183,Cloud Computing,Cloud & DevOps,24.66,0.0,24.66
+S088,Data Engineering,Data Science & ML,23.61,0.0,23.61
+S061,CI/CD,Cloud & DevOps,22.28,0.0,22.28
+S104,Manual Testing,Testing & QA,22.22,0.0,22.22
+S093,Android Development,Mobile Development,21.74,0.0,21.74
+S201,XML,APIs & Architecture,21.65,0.0,21.65
+S202,JSON,APIs & Architecture,17.77,0.0,17.77
+S195,Unit Testing,Testing & QA,17.67,0.0,17.67
+S007,C#,Programming Languages,17.57,0.0,17.57
+S055,AWS,Cloud & DevOps,17.19,0.0,17.19
+S155,WordPress,Web Frontend,16.66,0.0,16.66
+S151,DevOps,Cloud & DevOps,15.35,0.0,15.35
+S184,MVC,APIs & Architecture,15.31,0.0,15.31
+S070,Machine Learning,Data Science & ML,21.81,6.67,15.14
+S154,Hibernate,Backend & Frameworks,14.5,0.0,14.5
+S174,Business Analysis,Business & Analytics Tools,14.45,0.0,14.45
+S171,Performance Tuning,Computer Science Fundamentals,14.14,0.0,14.14
+S041,.NET Core,Backend & Frameworks,14.13,0.0,14.13
+S047,MS SQL Server,Databases,13.7,0.0,13.7
+S059,Kubernetes,Cloud & DevOps,13.34,0.0,13.34
+S043,PostgreSQL,Databases,13.27,0.0,13.27
+S122,Scrum,Tools & Project Management,13.07,0.0,13.07
+S056,Microsoft Azure,Cloud & DevOps,12.24,0.0,12.24
+S198,Data Modeling,Databases,12.24,0.0,12.24
+S036,Spring Boot,Backend & Frameworks,11.88,0.0,11.88
+S206,Microsoft Office,Business & Analytics Tools,11.34,0.0,11.34
+S057,Google Cloud Platform,Cloud & DevOps,11.23,0.0,11.23
+S094,iOS Development,Mobile Development,11.04,0.0,11.04
+S180,Monitoring,Cloud & DevOps,11.03,0.0,11.03
+S162,Windows,Operating Systems,10.87,0.0,10.87
+S021,React,Web Frontend,10.58,0.0,10.58
+S192,CMS,Web Frontend,9.91,0.0,9.91
+S038,ASP.NET,Backend & Frameworks,9.49,0.0,9.49
+S100,Microservices,APIs & Architecture,9.48,0.0,9.48
+S037,Spring Framework,Backend & Frameworks,9.39,0.0,9.39
+S054,NoSQL,Databases,9.25,0.0,9.25
+S156,AJAX,Web Frontend,8.88,0.0,8.88
+S185,ERP,Business & Analytics Tools,8.39,0.0,8.39
+S025,Bootstrap,Web Frontend,8.35,0.0,8.35
+S108,TestNG,Testing & QA,8.2,0.0,8.2
+S186,RDBMS,Databases,8.06,0.0,8.06
+S065,GitHub,Tools & Version Control,8.05,0.0,8.05
+S022,Angular,Web Frontend,8.04,0.0,8.04
+S044,MongoDB,Databases,8.01,0.0,8.01
+S087,Apache Spark,Data Science & ML,7.91,0.0,7.91
+S118,JIRA,Tools & Project Management,7.81,0.0,7.81
+S173,Product Management,Tools & Project Management,7.52,0.0,7.52
+S058,Docker,Cloud & DevOps,6.94,0.0,6.94
+S164,Business Intelligence,Business & Analytics Tools,6.66,0.0,6.66
+S069,Apache,Cloud & DevOps,6.61,0.0,6.61
+S106,Selenium,Testing & QA,6.59,0.0,6.59
+S179,Configuration Management,Cloud & DevOps,6.54,0.0,6.54
+S017,Shell Scripting,Programming Languages,6.44,0.0,6.44
+S157,Maven,Tools & Version Control,6.29,0.0,6.29
+S204,SAN,Cloud & DevOps,6.23,0.0,6.23
+S203,Workflow,Tools & Project Management,6.17,0.0,6.17
+S205,Server Administration,Cloud & DevOps,6.0,0.0,6.0
+S166,Test Driven Development,Testing & QA,5.9,0.0,5.9
+S176,HTTP,Networking,5.72,0.0,5.72
+S080,Power BI,Data Science & ML,5.44,0.0,5.44
+S031,Node.js,Backend & Frameworks,5.34,0.0,5.34
+S033,Django,Backend & Frameworks,5.21,0.0,5.21
+S175,Stored Procedures,Databases,5.15,0.0,5.15
+S082,NLP,Data Science & ML,4.88,0.0,4.88
+S015,Scala,Programming Languages,4.84,0.0,4.84
+S128,Salesforce,Business & Analytics Tools,4.81,0.0,4.81
+S217,Technical Support,Tools & Project Management,4.81,0.0,4.81
+S163,SEO,Web Frontend,4.72,0.0,4.72
+S178,E-commerce,Business & Analytics Tools,4.51,0.0,4.51
+S060,Jenkins,Cloud & DevOps,4.38,0.0,4.38
+S197,Infrastructure,Cloud & DevOps,4.31,0.0,4.31
+S214,Drupal,Web Frontend,4.27,0.0,4.27
+S200,Full Stack Development,Web Frontend,4.22,0.0,4.22
+S071,Deep Learning,Data Science & ML,4.09,0.0,4.09
+S125,UI/UX Design,Design & UI,4.05,0.0,4.05
+S045,SQLite,Databases,4.0,0.0,4.0
+S188,RTOS,Operating Systems,3.94,0.0,3.94
+S216,Visual Studio,Tools & Project Management,3.86,0.0,3.86
+S187,Perl,Programming Languages,3.85,0.0,3.85
+S085,Big Data,Data Science & ML,3.82,0.0,3.82
+S112,Cybersecurity,Security,3.74,0.0,3.74
+S215,MVVM,APIs & Architecture,3.58,0.0,3.58
+S191,WCF,APIs & Architecture,3.57,0.0,3.57
+S177,SDK,APIs & Architecture,3.56,0.0,3.56
+S079,Data Visualization,Data Science & ML,3.54,0.0,3.54
+S194,Eclipse,Tools & Project Management,3.39,0.0,3.39
+S193,CRM,Business & Analytics Tools,3.24,0.0,3.24
+S010,Ruby,Programming Languages,3.13,0.0,3.13
+S126,Excel,Business & Analytics Tools,3.13,0.0,3.13
+S012,Swift,Programming Languages,2.96,0.0,2.96
+S089,ETL,Data Science & ML,2.92,0.0,2.92
+S084,Statistics,Data Science & ML,2.91,0.0,2.91
+S004,TypeScript,Programming Languages,2.75,0.0,2.75
+S028,Redux,Web Frontend,2.75,0.0,2.75
+S062,Terraform,Cloud & DevOps,2.65,0.0,2.65
+S086,Hadoop,Data Science & ML,2.6,0.0,2.6
+S131,DNS,Networking,2.6,0.0,2.6
+S039,Laravel,Backend & Frameworks,2.57,0.0,2.57
+S083,Computer Vision,Data Science & ML,2.53,0.0,2.53
+S095,React Native,Mobile Development,2.4,0.0,2.4
+S190,SSRS,Business & Analytics Tools,2.4,0.0,2.4
+S008,Go,Programming Languages,2.23,0.0,2.23
+S081,Tableau,Data Science & ML,2.18,0.0,2.18
+S189,Firmware,Emerging Tech,2.12,0.0,2.12
+S196,Middleware,APIs & Architecture,2.07,0.0,2.07
+S063,Ansible,Cloud & DevOps,1.71,0.0,1.71
+S096,Flutter,Mobile Development,1.69,0.0,1.69
+S113,Network Security,Security,1.65,0.0,1.65
+S072,TensorFlow,Data Science & ML,1.57,0.0,1.57
+S016,MATLAB,Programming Languages,1.53,0.0,1.53
+S013,Kotlin,Programming Languages,1.36,0.0,1.36
+S023,Vue.js,Web Frontend,1.34,0.0,1.34
+S049,Cassandra,Databases,1.31,0.0,1.31
+S073,PyTorch,Data Science & ML,1.25,0.0,1.25
+S101,SOAP,APIs & Architecture,1.19,0.0,1.19
+S132,VPN,Networking,1.09,0.0,1.09
+S199,API Testing,Testing & QA,1.06,0.0,1.06
+S090,Generative AI,Data Science & ML,1.02,0.0,1.02
+S014,R,Programming Languages,0.94,0.0,0.94
+S068,Nginx,Cloud & DevOps,0.86,0.0,0.86
+S027,Next.js,Web Frontend,0.81,0.0,0.81
+S103,API Design,APIs & Architecture,0.81,0.0,0.81
+S076,Pandas,Data Science & ML,0.8,0.0,0.8
+S048,Redis,Databases,0.78,0.0,0.78
+S034,Flask,Backend & Frameworks,0.77,0.0,0.77
+S040,Ruby on Rails,Backend & Frameworks,0.76,0.0,0.76
+S119,Confluence,Tools & Project Management,0.75,0.0,0.75
+S107,JUnit,Testing & QA,0.68,0.0,0.68
+S032,Express.js,Backend & Frameworks,0.67,0.0,0.67
+S077,NumPy,Data Science & ML,0.67,0.0,0.67
+S091,LLM,Data Science & ML,0.66,0.0,0.66
+S075,scikit-learn,Data Science & ML,0.59,0.0,0.59
+S052,Elasticsearch,Databases,0.57,0.0,0.57
+S099,GraphQL,APIs & Architecture,0.57,0.0,0.57
+S159,Artificial Intelligence,Data Science & ML,7.21,6.67,0.54
+S050,DynamoDB,Databases,0.52,0.0,0.52
+S230,Routing,Networking,0.48,0.0,0.48
+S115,OWASP,Security,0.46,0.0,0.46
+S066,GitLab,Tools & Version Control,0.45,0.0,0.45
+S135,AR/VR,Emerging Tech,0.43,0.0,0.43
+S051,Firebase,Databases,0.4,0.0,0.4
+S018,Dart,Programming Languages,0.36,0.0,0.36
+S035,FastAPI,Backend & Frameworks,0.32,0.0,0.32
+S123,Figma,Design & UI,0.27,0.0,0.27
+S133,Blockchain,Emerging Tech,0.27,0.0,0.27
+S097,Xamarin,Mobile Development,0.25,0.0,0.25
+S030,SASS/LESS,Web Frontend,0.24,0.0,0.24
+S109,Postman,Testing & QA,0.24,0.0,0.24
+S110,Cypress,Testing & QA,0.24,0.0,0.24
+S150,SMTP,Real-time & Messaging,0.23,0.0,0.23
+S111,Jest,Testing & QA,0.22,0.0,0.22
+S146,ArcGIS,GIS & Spatial,0.22,0.0,0.22
+S124,Canva,Design & UI,0.21,0.0,0.21
+S029,Webpack,Web Frontend,0.19,0.0,0.19
+S148,WebSockets,Real-time & Messaging,0.19,0.0,0.19
+S149,JWT,Security,0.17,0.0,0.17
+S009,Rust,Programming Languages,0.16,0.0,0.16
+S158,Gradle,Tools & Version Control,0.15,0.0,0.15
+S074,Keras,Data Science & ML,0.14,0.0,0.14
+S026,Tailwind CSS,Web Frontend,0.12,0.0,0.12
+S092,Prompt Engineering,Data Science & ML,0.09,0.0,0.09
+S114,Penetration Testing,Security,0.09,0.0,0.09
+S120,VS Code,Tools & Project Management,0.09,0.0,0.09
+S102,gRPC,APIs & Architecture,0.08,0.0,0.08
+S130,Networking Fundamentals,Networking,0.07,0.0,0.07
+S144,QGIS,GIS & Spatial,0.06,0.0,0.06
+S147,Socket.IO,Real-time & Messaging,0.04,0.0,0.04
+S116,Ethical Hacking,Security,0.01,0.0,0.01
+S145,PostGIS,GIS & Spatial,0.01,0.0,0.01
+S227,Normalization,Databases,0.01,0.0,0.01
+S134,IoT,Emerging Tech,0.36,6.67,-6.31
+S181,Open Source,Tools & Version Control,10.14,16.67,-6.53
+S234,IT Workshop,Computer Science Fundamentals,0.0,6.67,-6.67
+S235,Basic Electrical Engineering,Computer Science Fundamentals,0.0,6.67,-6.67
+S236,Engineering Graphics,Design & UI,0.0,6.67,-6.67
+S237,Programming for Problem Solving,Programming Languages,0.0,6.67,-6.67
+S238,Workshop Practices,Computer Science Fundamentals,0.0,6.67,-6.67
+S239,Analog Electronics,Computer Science Fundamentals,0.0,6.67,-6.67
+S240,Digital Electronics,Computer Science Fundamentals,0.0,6.67,-6.67
+S241,Signals and Systems,Computer Science Fundamentals,0.0,6.67,-6.67
+S242,Graph Theory,Computer Science Fundamentals,0.0,6.67,-6.67
+S243,Embedded Systems,Emerging Tech,0.0,6.67,-6.67
+S165,Multithreading,Computer Science Fundamentals,4.26,16.67,-12.41
+S224,Memory Management,Computer Science Fundamentals,1.55,16.67,-15.12
+S228,Transactions,Databases,0.17,16.67,-16.5
+S225,File Systems,Computer Science Fundamentals,0.1,16.67,-16.57
+S229,OSI Model,Networking,0.06,16.67,-16.61
+S220,Compiler Design,Computer Science Fundamentals,0.01,16.67,-16.66
+S221,Theory of Computation,Computer Science Fundamentals,0.0,16.67,-16.67
+S222,Deadlock Management,Computer Science Fundamentals,0.0,16.67,-16.67
+S223,Process Synchronization,Computer Science Fundamentals,0.0,16.67,-16.67
+S226,Relational Algebra,Databases,0.0,16.67,-16.67
+S231,Sorting Algorithms,Computer Science Fundamentals,0.0,16.67,-16.67
+S232,Tree Data Structures,Computer Science Fundamentals,0.0,16.67,-16.67
+S117,Cryptography,Security,0.49,23.33,-22.84
+S143,System Design,Computer Science Fundamentals,8.58,33.33,-24.75
+S129,TCP/IP,Networking,0.27,33.33,-33.06
+S233,Graph Algorithms,Computer Science Fundamentals,0.0,33.33,-33.33
+S136,Data Structures,Computer Science Fundamentals,17.08,66.67,-49.59
+S138,Object Oriented Programming,Computer Science Fundamentals,12.27,66.67,-54.4
+S219,Computer Organization,Computer Science Fundamentals,0.13,66.67,-66.54
+S140,DBMS,Computer Science Fundamentals,19.75,100.0,-80.25
+S141,Computer Networks,Computer Science Fundamentals,0.0,83.33,-83.33
+S218,Discrete Mathematics,Computer Science Fundamentals,0.0,83.33,-83.33
+S137,Algorithms,Computer Science Fundamentals,5.39,100.0,-94.61
+S139,Operating Systems,Computer Science Fundamentals,1.87,100.0,-98.13
